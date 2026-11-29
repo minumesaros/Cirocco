@@ -1,0 +1,13 @@
+{
+  "id": "air",
+  "data": "data/",
+  "basemap": {
+    "style": "https://tiles.openfreemap.org/styles/positron",
+    "note": "OpenFreeMap (OSM data, ODbL; no key, commercial use allowed)."
+  },
+  "view": { "center": [21.0, 44.83], "zoom": 9.2 },
+  "timezone": "Europe/Belgrade",
+  "chart_days": 14,
+  "default_var": "pm10",
+  "source_colours": { "power": "#4d4d4d", "industry": "#7b3294", "settlement": "#8c6d62" }
+}

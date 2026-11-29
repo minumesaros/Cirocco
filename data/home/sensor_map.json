@@ -1,0 +1,113 @@
+{
+  "corners_lonlat": [
+    [
+      20.8983847,
+      45.0634144
+    ],
+    [
+      21.3686059,
+      45.0628648
+    ],
+    [
+      21.3665974,
+      44.7477086
+    ],
+    [
+      20.8989384,
+      44.7482522
+    ]
+  ],
+  "credit": "Contains modified Copernicus Sentinel data (2026); relief: Copernicus DEM GLO-30",
+  "height": 719,
+  "image": "home/sensor_map.jpg",
+  "run_time": "20261128T14",
+  "scenes": [
+    {
+      "datetime": "2026-10-02T09:38:14.385000Z",
+      "id": "S2C_T34TDQ_20261002T093149_L2A"
+    },
+    {
+      "datetime": "2026-10-04T09:38:26.050000Z",
+      "id": "S2A_T34TDQ_20261004T093143_L2A"
+    },
+    {
+      "datetime": "2026-09-17T09:38:11.397000Z",
+      "id": "S2B_T34TDQ_20260917T093030_L2A"
+    },
+    {
+      "datetime": "2026-09-17T09:38:07.832000Z",
+      "id": "S2B_T34TEQ_20260917T093030_L2A"
+    },
+    {
+      "datetime": "2026-10-04T09:38:22.481000Z",
+      "id": "S2A_T34TEQ_20261004T093143_L2A"
+    },
+    {
+      "datetime": "2026-09-07T09:38:06.579000Z",
+      "id": "S2B_T34TEQ_20260907T093434_L2A"
+    }
+  ],
+  "stations": [
+    {
+      "id": "LC1",
+      "kind": "sensor",
+      "lat": 44.993,
+      "lon": 20.97
+    },
+    {
+      "id": "LC2",
+      "kind": "sensor",
+      "lat": 44.944,
+      "lon": 20.993
+    },
+    {
+      "id": "LC3",
+      "kind": "sensor",
+      "lat": 44.991,
+      "lon": 21.019
+    },
+    {
+      "id": "LC4",
+      "kind": "sensor",
+      "lat": 44.887,
+      "lon": 21.049
+    },
+    {
+      "id": "LC6",
+      "kind": "sensor",
+      "lat": 44.814,
+      "lon": 21.185
+    },
+    {
+      "id": "LC7",
+      "kind": "sensor",
+      "lat": 44.878,
+      "lon": 21.117
+    },
+    {
+      "id": "GW1",
+      "kind": "gateway",
+      "lat": 44.8566,
+      "lon": 21.093031
+    },
+    {
+      "id": "GW2",
+      "kind": "gateway",
+      "lat": 44.949,
+      "lon": 21.068
+    },
+    {
+      "id": "AQMS1",
+      "kind": "reference",
+      "lat": 44.8566,
+      "lon": 21.093031
+    },
+    {
+      "id": "AQMS2",
+      "kind": "reference",
+      "lat": 44.81,
+      "lon": 21.28
+    }
+  ],
+  "width": 760
+}

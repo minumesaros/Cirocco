@@ -1,0 +1,232 @@
+{
+  "bytes": 2214450,
+  "class_thresholds": [
+    5.2,
+    11.2,
+    21.3,
+    38.0,
+    50.0
+  ],
+  "flags": {
+    "insitu": []
+  },
+  "forecast": {
+    "bias_correction": null,
+    "fwi": "fwi/ffmc/isi: standard daily system at 11 UTC (12 LST), held until the next update (D32; EFFIS classes apply); fwi_h/ffmc_h/isi_h: hourly FFMC (Van Wagner 1977) and its ISI/FWI; DMC/DC/BUI daily",
+    "initial_state": "IFS-analysis chain from the ERA5-Land state at 2026-11-22T23:00Z",
+    "lead_hours": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20,
+      21,
+      22,
+      23,
+      24,
+      25,
+      26,
+      27,
+      28,
+      29,
+      30,
+      31,
+      32,
+      33,
+      34,
+      35,
+      36,
+      37,
+      38,
+      39,
+      40,
+      41,
+      42,
+      43,
+      44,
+      45,
+      46,
+      47,
+      48,
+      49,
+      50,
+      51,
+      52,
+      53,
+      54,
+      55,
+      56,
+      57,
+      58,
+      59,
+      60,
+      61,
+      62,
+      63,
+      64,
+      65,
+      66,
+      67,
+      68,
+      69,
+      70,
+      71,
+      72,
+      73,
+      74,
+      75,
+      76,
+      77,
+      78,
+      79,
+      80,
+      81,
+      82,
+      83,
+      84,
+      85,
+      86,
+      87,
+      88,
+      89,
+      90
+    ],
+    "licence": "CC-BY-4.0",
+    "mirror": "ecmwf",
+    "native_steps_h": "0,3,6,9,12,15,18,21,24,27,30,33,36,39,42,45,48,51,54,57,60,63,66,69,72,75,78,81,84,87,90",
+    "pipeline_version": "0.1.0",
+    "processing": "3 h -> 1 h: linear for instantaneous fields, interval totals held constant; bilinear to 1 km cell centres; RH from T and Td (p3.core.met)",
+    "product": "IFS HRES deterministic, open data 0.25 deg",
+    "risk": {
+      "fwi_interpolation": "cubic B-spline (D42)",
+      "fwi_sigma": 2.43,
+      "matrix_status": "interim_rule",
+      "resolution_m": 10,
+      "signature": "1aab98c77dc3",
+      "zones": [
+        "reserve",
+        "buffer"
+      ]
+    },
+    "run_time": "2026-11-28T06:00Z",
+    "source": "ECMWF Open Data IFS",
+    "spinup_complete": true
+  },
+  "format": "p3-chunk-1",
+  "fwi_method": "fwi/ffmc/isi: standard daily system at 11 UTC (12 LST), held until the next update (D32; EFFIS classes apply); fwi_h/ffmc_h/isi_h: hourly FFMC (Van Wagner 1977) and its ISI/FWI; DMC/DC/BUI daily",
+  "grid": {
+    "bounds": [
+      492000.0,
+      4955000.0,
+      529000.0,
+      4990000.0
+    ],
+    "crs": "EPSG:32634",
+    "height": 35,
+    "res": 1000.0,
+    "transform": [
+      1000.0,
+      0.0,
+      492000.0,
+      0.0,
+      -1000.0,
+      4990000.0
+    ],
+    "width": 37
+  },
+  "layout": "variable blocks; each block time -> row (north to south) -> column; little-endian",
+  "run_time": "2026-11-28T06:00Z",
+  "spinup_complete": true,
+  "time": {
+    "count": 90,
+    "start": "2026-11-28T07:00:00Z",
+    "step_hours": 1
+  },
+  "variables": [
+    {
+      "dtype": "uint8",
+      "name": "class",
+      "nodata": 255,
+      "offset": 0,
+      "scale": 1
+    },
+    {
+      "dtype": "uint16",
+      "name": "fwi",
+      "nodata": 65535,
+      "offset": 116550,
+      "scale": 0.1
+    },
+    {
+      "dtype": "uint16",
+      "name": "ffmc",
+      "nodata": 65535,
+      "offset": 349650,
+      "scale": 0.1
+    },
+    {
+      "dtype": "uint16",
+      "name": "dmc",
+      "nodata": 65535,
+      "offset": 582750,
+      "scale": 0.1
+    },
+    {
+      "dtype": "uint16",
+      "name": "dc",
+      "nodata": 65535,
+      "offset": 815850,
+      "scale": 0.1
+    },
+    {
+      "dtype": "uint16",
+      "name": "isi",
+      "nodata": 65535,
+      "offset": 1048950,
+      "scale": 0.1
+    },
+    {
+      "dtype": "uint16",
+      "name": "bui",
+      "nodata": 65535,
+      "offset": 1282050,
+      "scale": 0.1
+    },
+    {
+      "dtype": "uint16",
+      "name": "fwi_h",
+      "nodata": 65535,
+      "offset": 1515150,
+      "scale": 0.1
+    },
+    {
+      "dtype": "uint16",
+      "name": "ffmc_h",
+      "nodata": 65535,
+      "offset": 1748250,
+      "scale": 0.1
+    },
+    {
+      "dtype": "uint16",
+      "name": "isi_h",
+      "nodata": 65535,
+      "offset": 1981350,
+      "scale": 0.1
+    }
+  ]
+}

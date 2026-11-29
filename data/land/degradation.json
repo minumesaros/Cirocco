@@ -1,0 +1,383 @@
+{
+  "areas_ha": {
+    "land_cover": {
+      "buffer": {
+        "degraded": 37.4,
+        "improved": 25.6,
+        "not_assessed": 0.0,
+        "stable": 23684.5
+      },
+      "burned_2026": {
+        "degraded": 3.6,
+        "improved": 760.0,
+        "not_assessed": 0.0,
+        "stable": 12223.3
+      },
+      "reserve": {
+        "degraded": 15.6,
+        "improved": 1044.4,
+        "not_assessed": 0.0,
+        "stable": 34273.4
+      }
+    },
+    "land_cover_default": {
+      "buffer": {
+        "degraded": 178.8,
+        "improved": 216.4,
+        "not_assessed": 0.0,
+        "stable": 23352.3
+      },
+      "burned_2026": {
+        "degraded": 50.8,
+        "improved": 2646.7,
+        "not_assessed": 0.0,
+        "stable": 10289.4
+      },
+      "reserve": {
+        "degraded": 302.7,
+        "improved": 5867.7,
+        "not_assessed": 0.0,
+        "stable": 29163.1
+      }
+    },
+    "land_cover_site": {
+      "buffer": {
+        "degraded": 37.4,
+        "improved": 0.0,
+        "not_assessed": 0.0,
+        "stable": 23710.1
+      },
+      "burned_2026": {
+        "degraded": 3.6,
+        "improved": 0.0,
+        "not_assessed": 0.0,
+        "stable": 12983.4
+      },
+      "reserve": {
+        "degraded": 13.8,
+        "improved": 0.0,
+        "not_assessed": 0.0,
+        "stable": 35319.6
+      }
+    },
+    "productivity": {
+      "buffer": {
+        "degraded": 2799.1,
+        "improved": 2352.8,
+        "not_assessed": 855.6,
+        "stable": 17740.0
+      },
+      "burned_2026": {
+        "degraded": 491.8,
+        "improved": 3359.7,
+        "not_assessed": 0.0,
+        "stable": 9135.5
+      },
+      "reserve": {
+        "degraded": 2035.7,
+        "improved": 5618.7,
+        "not_assessed": 1799.5,
+        "stable": 25879.5
+      }
+    },
+    "sdg": {
+      "buffer": {
+        "degraded": 2828.9,
+        "improved": 2358.1,
+        "not_assessed": 0.0,
+        "stable": 18560.5
+      },
+      "burned_2026": {
+        "degraded": 495.4,
+        "improved": 3440.1,
+        "not_assessed": 0.0,
+        "stable": 9051.4
+      },
+      "reserve": {
+        "degraded": 2047.0,
+        "improved": 5833.4,
+        "not_assessed": 0.0,
+        "stable": 27453.0
+      }
+    },
+    "sdg_default": {
+      "buffer": {
+        "degraded": 2965.8,
+        "improved": 2439.9,
+        "not_assessed": 0.0,
+        "stable": 18341.8
+      },
+      "burned_2026": {
+        "degraded": 542.7,
+        "improved": 4790.9,
+        "not_assessed": 0.0,
+        "stable": 7653.4
+      },
+      "reserve": {
+        "degraded": 2330.9,
+        "improved": 9709.4,
+        "not_assessed": 0.0,
+        "stable": 23293.1
+      }
+    },
+    "sdg_site": {
+      "buffer": {
+        "degraded": 2828.9,
+        "improved": 2358.0,
+        "not_assessed": 0.0,
+        "stable": 18560.6
+      },
+      "burned_2026": {
+        "degraded": 495.4,
+        "improved": 3440.1,
+        "not_assessed": 0.0,
+        "stable": 9051.4
+      },
+      "reserve": {
+        "degraded": 2046.5,
+        "improved": 5833.4,
+        "not_assessed": 0.0,
+        "stable": 27453.5
+      }
+    },
+    "soc": {
+      "buffer": {
+        "degraded": 8.4,
+        "improved": 25.9,
+        "not_assessed": 1513.0,
+        "stable": 22200.3
+      },
+      "burned_2026": {
+        "degraded": 3.6,
+        "improved": 760.0,
+        "not_assessed": 13.1,
+        "stable": 12210.3
+      },
+      "reserve": {
+        "degraded": 13.8,
+        "improved": 1045.7,
+        "not_assessed": 2413.2,
+        "stable": 31860.7
+      }
+    },
+    "soc_default": {
+      "buffer": {
+        "degraded": 49.8,
+        "improved": 221.2,
+        "not_assessed": 1513.0,
+        "stable": 21963.6
+      },
+      "burned_2026": {
+        "degraded": 50.3,
+        "improved": 2646.7,
+        "not_assessed": 13.1,
+        "stable": 10276.8
+      },
+      "reserve": {
+        "degraded": 293.5,
+        "improved": 5869.5,
+        "not_assessed": 2413.2,
+        "stable": 26757.2
+      }
+    },
+    "soc_site": {
+      "buffer": {
+        "degraded": 8.4,
+        "improved": 25.9,
+        "not_assessed": 1513.0,
+        "stable": 22200.3
+      },
+      "burned_2026": {
+        "degraded": 3.6,
+        "improved": 760.0,
+        "not_assessed": 13.1,
+        "stable": 12210.3
+      },
+      "reserve": {
+        "degraded": 13.8,
+        "improved": 1045.7,
+        "not_assessed": 2413.2,
+        "stable": 31860.7
+      }
+    }
+  },
+  "codes": {
+    "0": "not_assessed",
+    "1": "degraded",
+    "2": "stable",
+    "3": "improved"
+  },
+  "generated": "2026-11-20T09:10Z",
+  "lc_confirmation": {
+    "areas_ha": {
+      "buffer": {
+        "confirmed": 66.0,
+        "rejected": 380.8,
+        "unchecked": 44.2
+      },
+      "burned_2026": {
+        "confirmed": 763.6,
+        "rejected": 1933.9,
+        "unchecked": 0.0
+      },
+      "reserve": {
+        "confirmed": 1063.1,
+        "rejected": 5161.7,
+        "unchecked": 53.5
+      }
+    },
+    "ndvi_after": [
+      2021,
+      2025
+    ],
+    "ndvi_before": [
+      1998,
+      2002
+    ],
+    "pct": [
+      5,
+      95
+    ],
+    "reserve_transitions": {
+      "crop->artificial": {
+        "cci_ha": 1.6,
+        "confirmed_ha": 0.0
+      },
+      "crop->tree": {
+        "cci_ha": 5867.7,
+        "confirmed_ha": 1044.4
+      },
+      "crop->water": {
+        "cci_ha": 45.4,
+        "confirmed_ha": 1.5
+      },
+      "tree->crop": {
+        "cci_ha": 294.3,
+        "confirmed_ha": 13.8
+      },
+      "tree->grass": {
+        "cci_ha": 6.8,
+        "confirmed_ha": 1.8
+      },
+      "water->crop": {
+        "cci_ha": 8.0,
+        "confirmed_ha": 0.5
+      },
+      "water->other": {
+        "cci_ha": 7.0,
+        "confirmed_ha": 0.0
+      },
+      "water->wetland": {
+        "cci_ha": 47.6,
+        "confirmed_ha": 1.0
+      }
+    },
+    "thresholds": {
+      "artificial": [
+        -0.0715,
+        0.1095
+      ],
+      "crop": [
+        -0.0873,
+        0.105
+      ],
+      "grass": [
+        -0.096,
+        0.0748
+      ],
+      "pooled": [
+        -0.0755,
+        0.1202
+      ],
+      "tree": [
+        -0.0289,
+        0.128
+      ],
+      "water": [
+        -0.1672,
+        0.1896
+      ],
+      "wetland": [
+        -0.1136,
+        0.1233
+      ]
+    }
+  },
+  "lc_years": [
+    2000,
+    2025
+  ],
+  "notes": [
+    "Landsat record ends 2025: the 2026 fire is not in the productivity sub-indicator (area shown as burned_2026).",
+    "SoilGrids 2.0 does not resolve the sand massif (sand ~23 %, clay ~40 % inside the reserve); land units and SOC rest on it until a local soil map is available.",
+    "Method parameters from UNCCD GPG v2 not yet checked against the text (TODO verify, L-1)."
+  ],
+  "productivity_parts_ha_reserve": {
+    "performance": {
+      "degraded": 226.6,
+      "improved": 0.0,
+      "not_assessed": 1424.3,
+      "stable": 33682.4
+    },
+    "state": {
+      "degraded": 982.2,
+      "improved": 4768.6,
+      "not_assessed": 1859.3,
+      "stable": 27723.2
+    },
+    "trend": {
+      "degraded": 2032.6,
+      "improved": 3729.3,
+      "not_assessed": 1808.5,
+      "stable": 27763.0
+    }
+  },
+  "reserve_annual_ndvi": {
+    "2010": 0.705,
+    "2011": 0.672,
+    "2012": 0.702,
+    "2013": 0.718,
+    "2014": 0.729,
+    "2015": 0.708,
+    "2016": 0.742,
+    "2017": 0.737,
+    "2018": 0.698,
+    "2019": 0.696,
+    "2020": 0.703,
+    "2021": 0.688,
+    "2022": 0.683,
+    "2023": 0.716,
+    "2024": 0.698,
+    "2025": 0.732
+  },
+  "reserve_median": {
+    "ndvi_mean": 0.709,
+    "performance_ratio": 0.94,
+    "sen_slope_per_year": -0.0003,
+    "trend_z": -0.14
+  },
+  "sources": {
+    "land_cover": "ESA Climate Change Initiative Land Cover v2.0.7/v2.1.1 via the Copernicus Climate Change Service",
+    "ndvi": "Landsat Collection 2 L2 (USGS, via Microsoft Planetary Computer), OLI-equivalent",
+    "soil": "SoilGrids 2.0 (ISRIC – World Soil Information), CC-BY 4.0",
+    "worldcover": "ESA WorldCover 10 m 2021 v200 (© ESA WorldCover project / Contains modified Copernicus Sentinel data (2021) processed by ESA WorldCover consortium), CC-BY 4.0"
+  },
+  "variants": {
+    "confirmed": {
+      "areas": "sdg",
+      "layer": "land/sdg"
+    },
+    "default": {
+      "areas": "sdg_default",
+      "layer": "land/sdg_default"
+    },
+    "site": {
+      "areas": "sdg_site",
+      "layer": "land/sdg_site"
+    }
+  },
+  "window": [
+    2010,
+    2025
+  ]
+}

@@ -1,0 +1,263 @@
+{
+  "accuracy_holdout": {
+    "confusion": {
+      "classes": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10
+      ],
+      "rows_true_cols_pred": [
+        [
+          5687,
+          145,
+          90,
+          241,
+          243,
+          95,
+          0,
+          3,
+          1,
+          0
+        ],
+        [
+          148,
+          4975,
+          736,
+          338,
+          767,
+          176,
+          1,
+          0,
+          0,
+          0
+        ],
+        [
+          135,
+          2053,
+          3818,
+          738,
+          595,
+          14,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          666,
+          1044,
+          528,
+          5359,
+          1277,
+          299,
+          0,
+          2,
+          7,
+          171
+        ],
+        [
+          480,
+          1242,
+          452,
+          245,
+          4309,
+          965,
+          0,
+          6,
+          0,
+          5
+        ],
+        [
+          26,
+          72,
+          17,
+          28,
+          540,
+          6505,
+          267,
+          109,
+          9,
+          29
+        ],
+        [
+          0,
+          6,
+          2,
+          3,
+          2,
+          196,
+          6750,
+          23,
+          8,
+          1
+        ],
+        [
+          1,
+          1,
+          0,
+          0,
+          14,
+          154,
+          18,
+          4342,
+          18,
+          7
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          18,
+          6,
+          9,
+          9,
+          8
+        ],
+        [
+          0,
+          2,
+          0,
+          40,
+          1,
+          18,
+          18,
+          7,
+          4,
+          8315
+        ]
+      ]
+    },
+    "kappa": 0.732,
+    "n": 65659,
+    "overall": 0.763,
+    "producer": {
+      "1": 0.874,
+      "10": 0.989,
+      "2": 0.697,
+      "3": 0.519,
+      "4": 0.573,
+      "5": 0.559,
+      "6": 0.856,
+      "7": 0.966,
+      "8": 0.953,
+      "9": 0.18
+    },
+    "user": {
+      "1": 0.796,
+      "10": 0.974,
+      "2": 0.521,
+      "3": 0.677,
+      "4": 0.766,
+      "5": 0.556,
+      "6": 0.771,
+      "7": 0.956,
+      "8": 0.965,
+      "9": 0.161
+    }
+  },
+  "areas_ha": {
+    "baseline": {
+      "buffer": {
+        "bare": 99.0,
+        "black_locust": 621.6,
+        "broadleaf": 503.5,
+        "built": 482.7,
+        "conifer": 85.5,
+        "crop": 15207.8,
+        "grass": 4048.3,
+        "riparian": 1024.0,
+        "shrub": 341.9,
+        "water": 1333.3
+      },
+      "reserve": {
+        "bare": 69.3,
+        "black_locust": 9290.5,
+        "broadleaf": 3311.3,
+        "built": 45.2,
+        "conifer": 5665.0,
+        "crop": 566.3,
+        "grass": 5139.0,
+        "riparian": 2461.2,
+        "shrub": 6502.2,
+        "water": 2283.4
+      }
+    },
+    "postfire": {
+      "buffer": {
+        "bare": 98.7,
+        "black_locust": 582.6,
+        "broadleaf": 499.3,
+        "built": 482.5,
+        "burned_2026": 170.1,
+        "conifer": 84.8,
+        "crop": 15206.9,
+        "grass": 3945.2,
+        "riparian": 1018.1,
+        "shrub": 326.1,
+        "water": 1333.3
+      },
+      "reserve": {
+        "bare": 47.4,
+        "black_locust": 5541.8,
+        "broadleaf": 2819.5,
+        "built": 36.2,
+        "burned_2026": 12987.0,
+        "conifer": 1943.6,
+        "crop": 560.1,
+        "grass": 3324.6,
+        "riparian": 1666.4,
+        "shrub": 4124.2,
+        "water": 2282.5
+      }
+    }
+  },
+  "classes": {
+    "1": "conifer",
+    "10": "water",
+    "11": "burned_2026",
+    "2": "black_locust",
+    "3": "broadleaf",
+    "4": "riparian",
+    "5": "shrub",
+    "6": "grass",
+    "7": "crop",
+    "8": "built",
+    "9": "bare"
+  },
+  "generated": "2026-11-20T00:10Z",
+  "sources": {
+    "burned": "high confidence 2026 burned area (own S2 dNBR and EFFIS agree)",
+    "embedding": "The AlphaEarth Foundations Satellite Embedding dataset is produced by Google and Google DeepMind (CC-BY 4.0)",
+    "labels": "VSUME forestry survey (private) and ESA WorldCover 2021"
+  },
+  "survey_agreement": {
+    "note": "all survey forest pixels incl. stand edges and training pixels",
+    "share": 0.672
+  },
+  "training": {
+    "holdout": "every 4th compartment / 1000 m block",
+    "per_class": {
+      "bare": 841,
+      "black_locust": 30000,
+      "broadleaf": 30000,
+      "built": 19038,
+      "conifer": 30000,
+      "crop": 30000,
+      "grass": 30000,
+      "riparian": 30000,
+      "shrub": 30000,
+      "water": 30000
+    },
+    "samples": 259879
+  },
+  "year": 2025
+}

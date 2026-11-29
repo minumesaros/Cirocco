@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="sr-Latn">
+<head>
+<meta name="robots" content="noindex, nofollow">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Deliblatska peščara – vetar</title>
+<link rel="icon" href="assets/favicon.png">
+<link rel="stylesheet" href="vendor/maplibre/maplibre-gl.css">
+<link rel="stylesheet" href="vendor/uplot/uPlot.min.css">
+<link rel="stylesheet" href="css/base.css">
+<link rel="stylesheet" href="css/fire.css">
+<script src="vendor/maplibre/maplibre-gl.js"></script>
+<script src="vendor/uplot/uPlot.iife.min.js"></script>
+</head>
+<body class="app">
+<header class="topbar">
+  <a href="https://cirocco-project.eu/" target="_blank" rel="noopener" data-i18n-title="projectSite"><img class="logo" src="assets/cirocco-logo.png" alt="CiROCCO"></a>
+  <a class="home-link" href="./" data-i18n-title="home"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M12 3 2 11.5h3V21h5.5v-6h3v6H19v-9.5h3L12 3z"/></svg><span data-i18n="home"></span></a>
+  <div class="titles"><h1 data-i18n="windTitle">Vetar</h1><span class="sub" data-i18n="site"></span></div>
+  <nav class="tabs" role="tablist">
+    <button role="tab" data-tab="live" aria-selected="true" data-i18n="tabLive"></button>
+    <button role="tab" data-tab="archive" aria-selected="false" data-i18n="tabArchive"></button>
+  </nav>
+  <span class="spacer"></span>
+  <a class="partner" href="https://www.vojvodinasume.rs/" target="_blank" rel="noopener" data-i18n-title="vsumeSite"><img class="logo" src="assets/vsume-logo.png" alt=""><span class="partner-name">Vojvodinašume</span></a>
+  <a class="partner" href="https://inosens.rs/" target="_blank" rel="noopener" data-i18n-title="inosensSite"><img class="logo inosens" src="assets/inosens-logo.png" alt="INOSENS"></a>
+  <div class="lang" role="group" aria-label="Language">
+    <button data-lang="sr">SR</button><button data-lang="en">EN</button>
+  </div>
+</header>
+<div id="banner" class="banner" hidden></div>
+
+<div class="layout">
+  <div id="map">
+    <details class="overlay layers" open>
+      <summary data-i18n="layers"></summary>
+      <div id="layer-list"></div>
+      <hr style="border:0;border-top:1px solid var(--line)">
+      <div id="legend"></div>
+    </details>
+  </div>
+
+  <section class="timebar">
+    <div class="controls">
+      <button id="prev-day" class="icon" data-i18n-title="prevDay" aria-label="previous day"><svg viewBox="0 0 26 16" width="24" height="15" aria-hidden="true"><path d="M25 2l-9 6 9 6zM16 2l-9 6 9 6z" fill="currentColor"/><rect x="3.4" y="2" width="2.6" height="12" fill="currentColor"/></svg></button>
+      <button id="prev" data-i18n-title="prev" aria-label="prev">◀</button>
+      <button id="play" data-i18n-title="play" aria-label="play">▶</button>
+      <button id="next" data-i18n-title="next" aria-label="next">▶|</button>
+      <button id="next-day" class="icon" data-i18n-title="nextDay" aria-label="next day"><svg viewBox="0 0 26 16" width="24" height="15" aria-hidden="true"><path d="M1 2l9 6-9 6zM10 2l9 6-9 6z" fill="currentColor"/><rect x="20" y="2" width="2.6" height="12" fill="currentColor"/></svg></button>
+      <div class="slider-wrap"><input id="slider" type="range" min="0" max="0" step="1" aria-label="time"><div class="ticks" id="slider-ticks"></div></div>
+      <span class="label" id="time-label"></span>
+    </div>
+    <div id="chart"></div>
+  </section>
+
+  <aside class="panel">
+    <section class="card" id="archive-card" hidden>
+      <h2 data-i18n="tabArchive"></h2>
+      <div class="select-row"><label for="month-sel" data-i18n="archiveMonth"></label><select id="month-sel"></select></div>
+    </section>
+    <section class="card"><h2 data-i18n="windReserve"></h2><div id="now-body" data-i18n="loading"></div></section>
+    <section class="card"><h2 data-i18n="stationsWind"></h2><div id="obs-body" class="muted"></div></section>
+    <section class="card"><h2 data-i18n="windAt"></h2><div id="point-body" class="muted" data-i18n="clickMap"></div></section>
+    <details class="more">
+      <summary data-i18n="moreDetails"></summary>
+      <section class="card"><h2 data-i18n="metadata"></h2><div id="meta-body"></div></section>
+      <section class="card dl"><h2 data-i18n="downloads"></h2><div id="dl-body"></div><p class="muted small" data-i18n="dataGuide"></p></section>
+      <p class="muted small" id="wind-note"></p>
+    </details>
+  </aside>
+</div>
+
+<footer class="footer">
+  <img src="assets/eu-cofunded-neg.png" alt="Co-funded by the European Union">
+  <a href="https://cirocco-project.eu/" target="_blank" rel="noopener"><img src="assets/cirocco-logo-negative.png" alt="CiROCCO"></a>
+  <p><span data-i18n="disclaimer"></span></p>
+</footer>
+<script type="module" src="js/wind.js"></script>
+</body>
+</html>

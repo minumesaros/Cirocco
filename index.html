@@ -1,0 +1,355 @@
+<!doctype html>
+<html lang="sr-Latn">
+<head>
+<meta name="robots" content="noindex, nofollow">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Deliblatska peščara – monitoring</title>
+<link rel="icon" href="assets/favicon.png">
+<link rel="preload" as="image" href="assets/hero-poster.jpg">
+<link rel="stylesheet" href="css/base.css">
+<link rel="stylesheet" href="vendor/uplot/uPlot.min.css">
+<script src="vendor/uplot/uPlot.iife.min.js" defer></script>
+<style>
+  body { display: flex; flex-direction: column; min-height: 100%; }
+  body > * { flex: none; }
+  main { flex: 1 0 auto; width: 100%; position: relative; isolation: isolate; }
+  .wrap { max-width: 1120px; margin: 0 auto; padding: 0 16px; }
+
+  /* hero strip: background video of cirocco-project.eu, cropped to a band (D47) */
+  .hero { position: relative; overflow: hidden; color: #fff; background: #8a5a2e url(assets/hero-poster.jpg) center / cover; }
+  .hero video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  .hero::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, rgba(45, 22, 10, .72) 0%, rgba(45, 22, 10, .35) 70%, rgba(45, 22, 10, .2) 100%); }
+  .hero .wrap { position: relative; z-index: 1; display: flex; align-items: center; gap: 14px 28px; flex-wrap: wrap; padding-top: 20px; padding-bottom: 20px; min-height: 140px; }
+  .hero .ttl { flex: 1 1 420px; min-width: 0; }
+  .hero h1 { color: #fff; font-size: clamp(1.15rem, 2.6vw, 1.65rem); line-height: 1.2; text-shadow: 0 1px 6px rgba(0, 0, 0, .45); }
+  .hero .subt { margin: 4px 0 0; font-size: clamp(.9rem, 1.6vw, 1.05rem); opacity: .95; text-shadow: 0 1px 4px rgba(0, 0, 0, .5); }
+  .cta { display: inline-flex; align-items: center; gap: 10px; padding: 11px 18px; border-radius: 999px; background: var(--orange); color: #1f1a17;
+    font-weight: 700; text-decoration: none; box-shadow: 0 4px 14px rgba(0, 0, 0, .3); transition: transform .12s, background .12s; white-space: nowrap; }
+  .cta:hover { background: #ffa452; transform: translateY(-1px); }
+  .cta svg { width: 20px; height: 20px; }
+  .hero .motion { position: absolute; right: 8px; bottom: 6px; z-index: 1; background: rgba(0, 0, 0, .35); color: #fff; border: 0; border-radius: 999px; padding: 2px 9px; font-size: .7rem; }
+
+  /* the photo of Deliblato Sands behind the content (user: clearly visible) */
+  .backdrop { position: absolute; inset: 0; z-index: -1; background: #c9b79c url(assets/deliblato-800.jpg) center / cover no-repeat; }
+  .backdrop::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(247, 244, 241, .55) 0%, rgba(247, 244, 241, .30) 50%, rgba(247, 244, 241, .55) 100%); }
+  @media (min-width: 900px) { .backdrop { background-image: url(assets/deliblato-1600.jpg); background-attachment: fixed; } }
+  main > .wrap { position: relative; padding-top: 18px; padding-bottom: 14px; }
+  .card2 { background: rgba(255, 255, 255, .94); border: 1px solid rgba(229, 221, 214, .9); border-radius: var(--radius); box-shadow: 0 2px 10px rgba(40, 20, 10, .12); }
+
+  /* applications: icon + name */
+  .apps { display: grid; grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); gap: 10px; margin-bottom: 16px; }
+  .app-card { display: flex; align-items: center; gap: 10px; padding: 10px 12px; text-decoration: none; color: var(--brown); font: 600 .95rem/1.2 var(--font-head);
+    transition: transform .12s, box-shadow .12s, border-color .12s; }
+  .app-card:hover { transform: translateY(-2px); border-color: var(--orange); box-shadow: 0 6px 16px rgba(40, 20, 10, .2); }
+  .app-card .ic { flex: none; width: 36px; height: 36px; border-radius: 9px; display: grid; place-items: center; color: #fff; }
+  .app-card .ic svg { width: 22px; height: 22px; }
+
+  /* weather + map */
+  .info { display: grid; grid-template-columns: minmax(0, 1fr) 380px; gap: 14px; margin-bottom: 14px; align-items: start; }
+  .wx { padding: 12px 14px; }
+  .wx-head { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+  .wx-head h2 { font-size: 1rem; }
+  .muted-s { color: var(--muted); font-size: .74rem; }
+  .now { display: flex; align-items: center; gap: 10px 14px; flex-wrap: wrap; margin: 6px 0 10px; }
+  .now .big { display: flex; align-items: center; gap: 6px; }
+  .now .big svg { width: 46px; height: 46px; }
+  .now .tmp { font-size: 1.7rem; font-weight: 700; line-height: 1; color: var(--ink); }
+  .now .tmp small { font-size: .9rem; color: var(--muted); font-weight: 500; }
+  .chips { display: flex; flex-wrap: wrap; gap: 4px 6px; }
+  .chip { font-size: .76rem; padding: 2px 8px; border-radius: 999px; background: rgba(255, 255, 255, .6); border: 1px solid var(--line); color: #3b302a; white-space: nowrap; }
+  .chip b { font-weight: 600; }
+  .days { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 6px; }
+  .day { text-align: center; background: rgba(255, 255, 255, .5); border: 1px solid rgba(229, 221, 214, .8); border-radius: 8px; padding: 5px 2px 6px; font-size: .74rem; line-height: 1.3; }
+  .day .dn { font-weight: 600; color: var(--brown); }
+  .day svg { width: 34px; height: 34px; display: block; margin: 1px auto; }
+  .day .tx { font-weight: 700; color: var(--ink); font-size: .82rem; }
+  .day .tx span { color: #3a7bbf; font-weight: 500; }
+  .day .row { display: flex; justify-content: center; align-items: center; gap: 4px; color: var(--muted); white-space: nowrap; }
+  .fwd { position: relative; display: inline-block; width: 24px; height: 28px; vertical-align: middle; }
+  .fwd svg { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; }
+  .fwd b { position: absolute; left: 0; right: 0; bottom: 4px; text-align: center; font-size: .66rem; line-height: 1; font-weight: 700; }
+  .legend-line { margin-top: 6px; font-size: .7rem; color: var(--muted); }
+  .left { min-width: 0; }
+  /* weather box and chart: partly transparent white over the photo (user) */
+  .glass { background: rgba(255, 255, 255, .5); -webkit-backdrop-filter: blur(3px); backdrop-filter: blur(3px); border: 1px solid rgba(255, 255, 255, .7); border-radius: var(--radius); box-shadow: 0 2px 10px rgba(40, 20, 10, .12); }
+  .chart-box { margin-top: 10px; padding: 8px 6px 4px; }
+  #chart { min-height: 170px; }
+  #chart .u-legend { font-size: .72rem; }
+  #chart .u-legend th, #chart .u-legend td { padding: 1px 4px; }
+  .uplot .u-legend .u-marker { width: 10px; height: 10px; }
+  .more-link { display: inline-block; margin-top: 4px; font-size: .8rem; font-weight: 500; }
+
+  .map-fig { margin: 0; overflow: hidden; }
+  .smap { position: relative; }
+  .smap img { display: block; width: 100%; height: auto; }
+  .map-fig figcaption { padding: 8px 12px; font-size: .76rem; color: var(--muted); display: flex; flex-wrap: wrap; gap: 4px 12px; }
+  .map-fig figcaption b { color: var(--brown); font-family: var(--font-head); font-size: .85rem; font-weight: 600; }
+  .smap { display: block; background: #3b4030; aspect-ratio: 720 / 509; cursor: zoom-in; }
+
+  details.status-box { margin: 0 0 6px; }
+  details.status-box summary { cursor: pointer; padding: 7px 14px; display: flex; gap: 10px; align-items: center; color: var(--brown); font-weight: 500; font-size: .82rem; }
+  details.status-box .body { padding: 0 14px 12px; }
+  .dot { width: 9px; height: 9px; border-radius: 50%; background: var(--ok); display: inline-block; }
+  .dot.warn { background: var(--warn); }
+  table.status { border-collapse: collapse; width: 100%; font-size: .85rem; }
+  table.status th, table.status td { text-align: left; padding: 4px 8px 4px 0; border-bottom: 1px solid var(--line); }
+  table.status th { color: var(--muted); font-weight: 400; }
+  .ok { color: var(--ok); } .warn { color: var(--warn); }
+
+  /* animated weather pictograms (D48) */
+  .wxi .rays { transform-box: fill-box; transform-origin: center; animation: wx-spin 24s linear infinite; }
+  .wxi .cl { animation: wx-drift 6s ease-in-out infinite; }
+  .wxi .drop { animation: wx-fall 1.3s linear infinite; }
+  .wxi .flake { animation: wx-fall 2.6s linear infinite; }
+  .wxi .d2 { animation-delay: -.45s; } .wxi .d3 { animation-delay: -.9s; }
+  .wxi .moon { animation: wx-glow 5s ease-in-out infinite; }
+  .fwd .fl { transform-box: fill-box; transform-origin: 50% 100%; animation: wx-flicker 2.4s ease-in-out infinite; }
+  @keyframes wx-flicker { 30% { transform: scale(1.03, .96); } 60% { transform: scale(.97, 1.04) skewX(-2deg); } }
+  @keyframes wx-spin { to { transform: rotate(360deg); } }
+  @keyframes wx-drift { 50% { transform: translateX(2.5px); } }
+  @keyframes wx-fall { 0% { transform: translateY(-4px); opacity: 0; } 25% { opacity: 1; } 100% { transform: translateY(8px); opacity: 0; } }
+  @keyframes wx-glow { 50% { opacity: .75; } }
+
+  @media (max-width: 860px) { .info { grid-template-columns: 1fr; } .map-fig { max-width: 520px; width: 100%; justify-self: center; } .hero .wrap { min-height: 110px; padding-top: 14px; padding-bottom: 14px; } }
+  @media (max-width: 520px) { .topbar .titles { display: none; } .days { grid-template-columns: repeat(3, minmax(0, 1fr)); } .apps { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (prefers-reduced-motion: reduce) { .hero video, .hero .motion { display: none; } .wxi *, .fwd .fl { animation: none !important; } }
+</style>
+</head>
+<body>
+<header class="topbar">
+  <a href="https://cirocco-project.eu/" target="_blank" rel="noopener" data-i18n-title="projectSite"><img class="logo" src="assets/cirocco-logo.png" alt="CiROCCO"></a>
+  <div class="titles"><span class="sub">CiROCCO · Pilot 3</span><span class="sub" data-i18n="site"></span></div>
+  <span class="spacer"></span>
+  <a class="partner" href="https://www.vojvodinasume.rs/" target="_blank" rel="noopener" data-i18n-title="vsumeSite"><img class="logo" src="assets/vsume-logo.png" alt=""><span class="partner-name">Vojvodinašume</span></a>
+  <a class="partner" href="https://inosens.rs/" target="_blank" rel="noopener" data-i18n-title="inosensSite"><img class="logo inosens" src="assets/inosens-logo.png" alt="INOSENS"></a>
+  <div class="lang" role="group" aria-label="Language"><button data-lang="sr">SR</button><button data-lang="en">EN</button></div>
+</header>
+<section class="hero">
+  <video id="hero-video" muted loop playsinline preload="none" poster="assets/hero-poster.jpg" aria-hidden="true"></video>
+  <div class="wrap">
+    <div class="ttl"><h1 data-i18n="homeTitle"></h1><p class="subt" data-i18n="homeSub"></p></div>
+    <a class="cta" href="fire.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2c1 3.5-1.5 5.2-1.5 7.6 0 1.3.9 2.2 2 2.2 1.5 0 2.3-1.3 2-3.3 2.4 1.6 3.9 4.1 3.9 6.6A6.4 6.4 0 0 1 12 21.5a6.4 6.4 0 0 1-6.4-6.4C5.6 9.8 10.8 7.6 12 2z"/></svg><span data-i18n="startApp"></span> →</a>
+  </div>
+  <button class="motion" id="motion" type="button" hidden></button>
+</section>
+<main>
+  <div class="backdrop" aria-hidden="true"></div>
+  <div class="wrap">
+    <nav class="apps" id="apps" aria-label="apps"></nav>
+
+    <div class="info">
+      <div class="left">
+      <section class="card2 glass wx">
+        <div class="wx-head"><h2 data-i18n="nowCardak"></h2><span class="muted-s" id="now-when"></span></div>
+        <div class="now" id="now"><span class="muted-s" data-i18n="loading"></span></div>
+        <div class="days" id="days"></div>
+        <div class="legend-line" id="days-legend"></div>
+        <a class="more-link" href="fire.html" data-i18n="moreFire"></a>
+      </section>
+      <div class="glass chart-box"><div id="chart"></div></div>
+      </div>
+      <figure class="card2 map-fig">
+        <a class="smap" href="assets/sensor-map-1800.jpg" target="_blank" rel="noopener"><img src="assets/sensor-map-720.jpg" width="720" height="509" alt="" loading="lazy"></a>
+        <figcaption><b data-i18n="areaTitle"></b></figcaption>
+      </figure>
+    </div>
+
+    <details class="card2 status-box">
+      <summary><span class="dot" id="status-dot"></span><span data-i18n="status"></span><span class="muted-s" id="status-short"></span></summary>
+      <div class="body">
+        <p id="status" data-i18n="loading"></p>
+        <p class="muted-s" data-i18n="wxCredit"></p>
+        <table class="status" id="products" hidden><thead><tr><th data-i18n="product"></th><th data-i18n="steps"></th><th data-i18n="latest"></th><th data-i18n="age"></th></tr></thead><tbody></tbody></table>
+      </div>
+    </details>
+  </div>
+</main>
+<footer class="footer">
+  <img src="assets/eu-cofunded-neg.png" alt="Co-funded by the European Union">
+  <a href="https://cirocco-project.eu/" target="_blank" rel="noopener"><img src="assets/cirocco-logo-negative.png" alt="CiROCCO"></a>
+  <p data-i18n="disclaimer"></p>
+  <!-- "Co-funded" as on cirocco-project.eu (W-1); TODO verify the Serbian translation -->
+</footer>
+<script type="module">
+import { t, setLang, getLang, applyI18n, locale } from "./js/i18n.js";
+import { productStatus } from "./js/status_core.js";
+import * as H from "./js/home_core.js";
+
+const TZ = "Europe/Belgrade";
+const esc = (s) => String(s ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+const fmt = (v, d = 0) => (v == null || Number.isNaN(v) ? "–" : new Intl.NumberFormat(locale(), { maximumFractionDigits: d, minimumFractionDigits: d }).format(v));
+// [id, page, icon colour, icon path (24 × 24)]: hazards and land first, wind and air last (user, 28 Nov)
+const APPS = [
+  ["fire", "fire.html", "#c8401e", "M12 2c1 3.5-1.5 5.2-1.5 7.6 0 1.3.9 2.2 2 2.2 1.5 0 2.3-1.3 2-3.3 2.4 1.6 3.9 4.1 3.9 6.6A6.4 6.4 0 0 1 12 21.5a6.4 6.4 0 0 1-6.4-6.4C5.6 9.8 10.8 7.6 12 2z"],
+  ["drought", "drought.html", "#d18a00", "M12 7a5 5 0 1 0 0 10 5 5 0 0 0 0-10zm0-5 1.5 3h-3L12 2zm0 20-1.5-3h3L12 22zM2 12l3-1.5v3L2 12zm20 0-3 1.5v-3L22 12z"],
+  ["degradation", "land.html#degradation", "#2f7d3a", "M12 3c4 3 6 6.5 6 10a6 6 0 0 1-5 5.9V22h-2v-3.1A6 6 0 0 1 6 13c0-3.5 2-7 6-10z"],
+  ["sensitivity", "land.html#sensitivity", "#a0522d", "M3 20h18L14 8l-3.5 6-2.5-3.5L3 20zM17 4a2 2 0 1 1 0 4 2 2 0 0 1 0-4z"],
+  ["air", "air.html", "#5c7a8a", "M7 18a5 5 0 0 1-.6-9.96A6 6 0 0 1 18 9.5 4.25 4.25 0 0 1 17.5 18H7z"],
+  ["wind", "wind.html", "#3a8fb7", "M3 8h10a3 3 0 1 0-3-3h2a1 1 0 1 1 1 1H3v2zm0 4h15a3 3 0 1 1-3 3h2a1 1 0 1 0 1-1H3v-2zm0 4h7v2H3v-2z"],
+];
+const get = async (u) => { try { const r = await fetch(u, { cache: "no-cache" }); return r.ok ? r.json() : null; } catch { return null; } };
+
+// ---------------------------------------------------------------- animated weather pictograms (SVG, 64 × 64)
+// fire-risk flame (28 × 32) for the day boxes: colour = risk class, number = daily maximum FWI
+const FLAME = "M13 1c.5 5 6 7 6 13 1.5-1 2-3 2-5 3 3 4.5 7 4.5 11 0 5.5-5 10-11.5 10S2.5 26.5 2.5 20.5c0-4.5 2.5-7 4.5-9 .2 2.2.9 3.5 2.2 4.3C8.5 9 11.5 6 13 1z";
+const CLOUD = "M18 47H46A9 9 0 0 0 46 29A13 13 0 0 0 21 26A10.5 10.5 0 0 0 18 47Z";
+const sun = (cx, cy, r) => `<g class="rays">${Array.from({ length: 8 }, (_, k) => { const a = k * Math.PI / 4;
+  return `<line x1="${cx + Math.cos(a) * (r + 4)}" y1="${cy + Math.sin(a) * (r + 4)}" x2="${cx + Math.cos(a) * (r + 9)}" y2="${cy + Math.sin(a) * (r + 9)}" stroke="#f5a300" stroke-width="3" stroke-linecap="round"/>`; }).join("")}</g>
+  <circle cx="${cx}" cy="${cy}" r="${r}" fill="#ffc21a"/>`;
+const moon = (cx, cy) => `<path class="moon" d="M${cx + 4} ${cy - 15}a15 15 0 1 0 11 24a12 12 0 1 1 -11 -24z" fill="#f3d36b"/>`;
+const cloud = (fill = "#dfe6ee", dx = 0, dy = 0) => `<path class="cl" d="${CLOUD}" transform="translate(${dx} ${dy})" fill="${fill}" stroke="#9aa7b5" stroke-width="1.5"/>`;
+function wxIcon(code, night = false) {
+  let g;
+  if (code === "clear") g = night ? moon(30, 32) : sun(32, 32, 11);
+  else if (code === "partly") g = (night ? moon(24, 22) : sun(24, 24, 8)) + cloud("#eef2f6", 4, 4);
+  else if (code === "cloudy") g = cloud("#c9d2dc", -8, -6) + cloud("#e3e9ef", 2, 2);
+  else if (code === "rain") g = cloud("#b9c4cf", 0, -6) + [20, 30, 40].map((x, k) => `<line class="drop d${k + 1}" x1="${x}" y1="46" x2="${x - 3}" y2="54" stroke="#3a7bbf" stroke-width="3" stroke-linecap="round"/>`).join("");
+  else g = cloud("#c9d2dc", 0, -6) + [20, 31, 42].map((x, k) => `<circle class="flake d${k + 1}" cx="${x}" cy="50" r="2.6" fill="#8fb3d9"/>`).join("");
+  return `<svg class="wxi" viewBox="0 0 64 64" role="img" aria-label="${esc(t("wxNames")[code])}"><title>${esc(t("wxNames")[code])}</title>${g}</svg>`;
+}
+const isNight = (ms) => { const h = +new Intl.DateTimeFormat("en-GB", { timeZone: TZ, hour: "2-digit", hourCycle: "h23" }).format(ms), m = new Date(ms).getUTCMonth();
+  const [a, b] = m >= 3 && m <= 8 ? [6, 20] : [7, 17]; return h < a || h >= b; };
+
+// ---------------------------------------------------------------- background video (loaded after the page)
+const vid = document.getElementById("hero-video"), motion = document.getElementById("motion");
+const motionLabel = () => { motion.textContent = vid.paused ? "▶ " + t("play") : "❚❚ " + t("pause"); };
+function startVideo() {
+  const c = navigator.connection;
+  if (matchMedia("(prefers-reduced-motion: reduce)").matches || c?.saveData || /2g/.test(c?.effectiveType || "")) return;   // poster only
+  const w = innerWidth * (devicePixelRatio > 1.5 && innerWidth > 500 ? 1.5 : 1) <= 900 ? 720 : 1280;
+  vid.innerHTML = `<source src="assets/hero-${w}.webm" type="video/webm"><source src="assets/hero-${w}.mp4" type="video/mp4">`;
+  vid.addEventListener("play", () => { motion.hidden = false; motionLabel(); });
+  vid.addEventListener("pause", motionLabel);
+  motion.onclick = () => (vid.paused ? vid.play() : vid.pause());
+  vid.load(); vid.play().catch(() => {});
+}
+if (document.readyState === "complete") startVideo(); else addEventListener("load", startVideo, { once: true });
+
+// ---------------------------------------------------------------- data (all optional; each block renders what it has)
+const [manifest, gw1, aq1, pt, fcIdx, fireCfg] = await Promise.all([get("data/manifest.json"), get("data/ts/insitu/GW1.json"), get("data/ts/insitu/AQMS1.json"), get("data/point/cardak.json"),
+  get("data/fire/forecast/index.json"), get("apps/fire.json")]);
+const lastRun = fcIdx?.runs?.at(-1);
+const fstats = lastRun?.stats ? await get("data/" + lastRun.stats) : null;
+
+function renderNow() {
+  const now = Date.now();
+  const g = H.latestValues(gw1, ["T", "RH", "Tsoil"], now), a = H.latestValues(aq1, ["pm25", "pm10"], now);
+  let icon = "", windChip = "";
+  if (pt?.series) {
+    const s = pt.series, i = H.nearestIndex(s.time, now);
+    const nxt = s.time.findIndex((x) => Date.parse(x) > now);   // the interval that contains now
+    const today = pt.daily?.[0];
+    const code = H.wxCode({ tcc: s.tcc?.[i], clear: today?.clear, tp: nxt >= 0 ? s.tp[nxt] : null, t: g.T?.v ?? s.t[i] }, 0.3);
+    icon = wxIcon(code, isNight(now));
+    if (s.ws?.[i] != null) windChip = `<span class="chip">${esc(t("wind"))} <b>${fmt(s.ws[i], 1)} m/s</b> ${esc(compassName(s.wd[i]))}</span>`;
+  }
+  const temp = g.T ? `<span class="tmp">${fmt(g.T.v, 1)}<small> °C</small></span>` : "";
+  const chips = [g.RH && `<span class="chip">${esc(t("humidity"))} <b>${fmt(g.RH.v, 0)} %</b></span>`,
+    g.Tsoil && `<span class="chip">${esc(t("soilTemp"))} <b>${fmt(g.Tsoil.v, 1)} °C</b></span>`, windChip,
+    a.pm25 && `<span class="chip">PM2.5 <b>${fmt(a.pm25.v, 0)}</b></span>`, a.pm10 && `<span class="chip">PM10 <b>${fmt(a.pm10.v, 0)}</b> µg/m³</span>`].filter(Boolean);
+  document.getElementById("now").innerHTML = (icon || temp) ? `<span class="big">${icon}${temp}</span><span class="chips">${chips.join("")}</span>`
+    : `<span class="muted-s">${esc(t("noRecent"))}</span>`;
+  const last = Math.max(...[g.T, g.RH, a.pm25].filter(Boolean).map((o) => o.t), -Infinity);
+  document.getElementById("now-when").textContent = Number.isFinite(last)
+    ? `${t("measuredAt")} ${new Intl.DateTimeFormat(locale(), { timeZone: TZ, weekday: "short", hour: "2-digit", minute: "2-digit" }).format(last)}` : "";
+}
+const localHour = (ms) => +new Intl.DateTimeFormat("en-GB", { timeZone: TZ, hour: "2-digit", hourCycle: "h23" }).format(ms);
+const compassName = (deg) => (deg == null ? "" : t("compass")[Math.round(deg / 22.5) % 16]);
+
+function renderDays() {
+  const today = H.localDate(Date.now(), TZ);
+  const fire = H.fireDaily(fstats, 1, TZ, today, 6);
+  const days = (pt?.daily || []).filter((d) => d.date >= today && (d.full || d.date === today)).slice(0, 6);
+  const ramp = fireCfg?.ramps?.risk || [];
+  const dayName = (d) => new Intl.DateTimeFormat(locale(), { timeZone: "UTC", weekday: "short" }).format(Date.parse(d + "T12:00Z"));
+  document.getElementById("days").innerHTML = days.map((d, i) => {
+    const f = fire.find((o) => o.date === d.date);
+    const code = H.wxCode({ tcc: d.tcc, clear: d.clear, tp: d.tp, t: d.tmax });
+    const fw = f?.fwi != null ? `<span class="fwd" title="FWI ${fmt(f.fwi, 0)} · ${esc(t("riskClasses")[f.cls] || "")}"><svg viewBox="0 0 28 32" aria-hidden="true"><path class="fl" d="${FLAME}" fill="${ramp[f.cls] || "#ddd"}" stroke="rgba(0,0,0,.35)" stroke-width="1"/></svg><b style="color:${f.cls >= 1 && f.cls <= 2 ? "#1f1a17" : "#fff"}">${fmt(f.fwi, 0)}</b></span>` : "";
+    return `<div class="day"><div class="dn">${i === 0 ? esc(t("today")) : esc(dayName(d.date))}</div>${wxIcon(code)}`
+      + `<div class="tx">${fmt(d.tmax, 0)}° <span>${fmt(d.tmin, 0)}°</span></div>`
+      + `<div class="row">${d.tp >= 0.1 ? `💧${fmt(d.tp, d.tp < 10 ? 1 : 0)}` : ""} ${fw}</div>`
+      + `<div class="row"><span style="display:inline-block;transform:rotate(${((d.wd ?? 0) + 180) % 360}deg)">↑</span>${fmt(d.ws, 0)} m/s</div></div>`;
+  }).join("") || `<span class="muted-s">–</span>`;
+  document.getElementById("days-legend").textContent = t("daysLegend");
+}
+
+let chart = null;
+const AXC = "#3b302a", GRID = "rgba(59,31,20,.2)", AXF = "11px Roboto, sans-serif";
+function renderChart() {
+  const el = document.getElementById("chart");
+  if (!pt?.series || !window.uPlot) { el.hidden = !pt?.series; return; }
+  const now = Date.now(), from = now - 48 * 3600e3, to = now + 48 * 3600e3;
+  const w = H.windowSeries(pt.series, from, to, ["t", "tp"]);
+  // measured temperature at GW1 on the model's 3-hourly times (nearest hourly reading within 1 h)
+  const byT = new Map((gw1?.time || []).map((s, i) => [Date.parse(s), gw1.T?.[i]]));
+  const meas = w.x.map((x) => (x * 1000 <= now ? byT.get(x * 1000) ?? null : null));
+  const data = [w.x, w.t, meas, w.tp.map((v) => (v == null ? null : v))];
+  const fmtT = (ms) => new Intl.DateTimeFormat(locale(), { timeZone: TZ, weekday: "short", hour: "2-digit", minute: "2-digit" }).format(ms);
+  const opts = {
+    width: el.clientWidth || 600, height: 170,
+    cursor: { y: false, points: { size: 6 } },
+    legend: { live: true },
+    scales: { x: { time: true }, t: { auto: true }, p: { range: (u, a, b) => [0, Math.max(4, (b || 0) * 1.3)] } },
+    axes: [
+      { stroke: AXC, size: 30, grid: { stroke: GRID }, ticks: { stroke: GRID }, font: AXF,
+        // ticks at local midnight (day label) and, when there is room, local noon ("12 h")
+        splits: (u, ai, min, max) => { const out = [], wide = u.bbox.width / devicePixelRatio > 420;
+          for (let s = Math.ceil(min / 3600) * 3600; s <= max; s += 3600) { const h = localHour(s * 1000); if (h === 0 || (wide && h === 12)) out.push(s); }
+          return out; },
+        values: (u, vals) => vals.map((v) => (localHour(v * 1000) === 0 ? new Intl.DateTimeFormat(locale(), { timeZone: TZ, weekday: "short", day: "numeric" }).format(v * 1000) : "12 h")) },
+      { scale: "t", stroke: AXC, size: 36, grid: { stroke: GRID }, ticks: { stroke: GRID }, font: AXF, values: (u, vals) => vals.map((v) => v + "°") },
+      { scale: "p", side: 1, stroke: "#2c5f94", size: 32, grid: { show: false }, ticks: { stroke: GRID }, font: AXF },
+    ],
+    series: [
+      { label: t("timeLbl"), value: (u, v) => (v == null ? "–" : fmtT(v * 1000)) },
+      { label: t("tIfs"), scale: "t", stroke: "#e07b00", width: 2.5, value: (u, v) => (v == null ? "–" : fmt(v, 1) + " °C") },
+      { label: t("tMeasured"), scale: "t", stroke: "#3b1f14", width: 2, dash: [4, 3], value: (u, v) => (v == null ? "–" : fmt(v, 1) + " °C") },
+      { label: t("rainLbl"), scale: "p", stroke: "#3a7bbf", fill: "rgba(58,123,191,.6)", width: 0, paths: uPlot.paths.bars({ size: [0.7, 14] }), points: { show: false },
+        value: (u, v) => (v == null ? "–" : fmt(v, 1) + " mm") },
+    ],
+    hooks: { draw: [(u) => {   // "now" line
+      const x = Math.round(u.valToPos(now / 1000, "x", true)), c = u.ctx;
+      c.save(); c.strokeStyle = "#ff8e2c"; c.lineWidth = 2 * devicePixelRatio; c.setLineDash([5 * devicePixelRatio, 4 * devicePixelRatio]);
+      c.beginPath(); c.moveTo(x, u.bbox.top); c.lineTo(x, u.bbox.top + u.bbox.height); c.stroke(); c.restore();
+    }] },
+  };
+  chart?.destroy();
+  el.innerHTML = "";
+  chart = new uPlot(opts, data, el);
+}
+new ResizeObserver(() => { if (chart) chart.setSize({ width: document.getElementById("chart").clientWidth, height: 170 }); }).observe(document.getElementById("chart"));
+
+function renderStatus() {
+  const status = document.getElementById("status"), table = document.getElementById("products"), dot = document.getElementById("status-dot"), short = document.getElementById("status-short");
+  if (!manifest) { status.innerHTML = `<span class="warn">manifest.json –</span>`; dot.classList.add("warn"); short.textContent = ""; return; }
+  const st = productStatus(manifest, Date.now()), rows = st.rows;
+  const ago = (h) => (Number.isFinite(h) ? t("hoursAgo", Math.max(0, Math.round(h))) : "–");
+  const warns = [];
+  if (st.scheduler.stale) warns.push(t("schedulerStale", ago(st.scheduler.ageH)));
+  if (st.stale.length) warns.push(`${t("staleProducts")}: ${st.stale.join(", ")}`);
+  dot.classList.toggle("warn", warns.length > 0);
+  short.textContent = warns.length ? `· ${warns.length} ⚠` : "· OK";
+  status.innerHTML = warns.length ? warns.map((w) => `<span class="badge warn">${w}</span>`).join(" ") : `<span class="ok">OK</span> · ${manifest.updated ?? "–"}`;
+  table.querySelector("tbody").innerHTML = rows.map((r) => `<tr><td>${r.name}</td><td>${r.steps}</td><td>${r.latest ?? "–"}</td>`
+    + `<td>${r.stale ? `<span class="badge warn">${ago(r.ageH)}</span>` : ago(r.ageH)}</td></tr>`).join("");
+  table.hidden = !rows.length;
+}
+
+function render() {
+  for (const b of document.querySelectorAll(".lang button")) b.setAttribute("aria-pressed", String(b.dataset.lang === getLang()));
+  applyI18n();
+  document.title = t("homeTitle");
+  if (!motion.hidden) motionLabel();
+  document.getElementById("apps").innerHTML = APPS.map(([id, href, col, path]) =>
+    `<a class="card2 app-card" href="${href}"><span class="ic" style="background:${col}"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="${path}"/></svg></span>${esc(t("apps")[id])}</a>`).join("");
+  renderNow(); renderDays(); renderStatus();
+  if (window.uPlot) renderChart(); else addEventListener("load", renderChart, { once: true });
+}
+for (const b of document.querySelectorAll(".lang button")) b.onclick = () => { setLang(b.dataset.lang); render(); };
+setLang(getLang());
+render();
+</script>
+</body>
+</html>

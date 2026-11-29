@@ -1,0 +1,109 @@
+{
+  "bytes": 2685830,
+  "daily": {
+    "fuel": "fire/season/2026/susceptibility_prefire.bin",
+    "fwi": "official daily FWI at 11 UTC (D32), held for 24 h",
+    "fwi_hmax": "peak hourly FWI within the UTC day",
+    "hour_hmax": "UTC hour of that peak (scale 0.1: stored x10)"
+  },
+  "flags": {
+    "gap": [],
+    "provisional": []
+  },
+  "format": "p3-chunk-1",
+  "grid": {
+    "bounds": [
+      492000.0,
+      4955000.0,
+      529000.0,
+      4990000.0
+    ],
+    "crs": "EPSG:32634",
+    "height": 35,
+    "res": 1000.0,
+    "transform": [
+      1000.0,
+      0.0,
+      492000.0,
+      0.0,
+      -1000.0,
+      4990000.0
+    ],
+    "width": 37
+  },
+  "layout": "variable blocks; each block time -> row (north to south) -> column; little-endian",
+  "sources": {
+    "fwi": "fire/fwi monthly chunks (best available: ERA5-Land confirmed)"
+  },
+  "spinup_complete": true,
+  "time": {
+    "count": 122,
+    "start": "2026-06-01T11:00:00Z",
+    "step_hours": 24
+  },
+  "variables": [
+    {
+      "dtype": "uint8",
+      "name": "class",
+      "nodata": 255,
+      "offset": 0,
+      "scale": 1
+    },
+    {
+      "dtype": "uint16",
+      "name": "fwi",
+      "nodata": 65535,
+      "offset": 157990,
+      "scale": 0.1
+    },
+    {
+      "dtype": "uint16",
+      "name": "ffmc",
+      "nodata": 65535,
+      "offset": 473970,
+      "scale": 0.1
+    },
+    {
+      "dtype": "uint16",
+      "name": "dmc",
+      "nodata": 65535,
+      "offset": 789950,
+      "scale": 0.1
+    },
+    {
+      "dtype": "uint16",
+      "name": "dc",
+      "nodata": 65535,
+      "offset": 1105930,
+      "scale": 0.1
+    },
+    {
+      "dtype": "uint16",
+      "name": "isi",
+      "nodata": 65535,
+      "offset": 1421910,
+      "scale": 0.1
+    },
+    {
+      "dtype": "uint16",
+      "name": "bui",
+      "nodata": 65535,
+      "offset": 1737890,
+      "scale": 0.1
+    },
+    {
+      "dtype": "uint16",
+      "name": "fwi_hmax",
+      "nodata": 65535,
+      "offset": 2053870,
+      "scale": 0.1
+    },
+    {
+      "dtype": "uint16",
+      "name": "hour_hmax",
+      "nodata": 65535,
+      "offset": 2369850,
+      "scale": 0.1
+    }
+  ]
+}

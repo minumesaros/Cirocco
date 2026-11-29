@@ -1,0 +1,231 @@
+{
+  "baseline": {
+    "scenes": {
+      "post": [
+        {
+          "cloud_cover": 0.0,
+          "datetime": "2025-09-02T09:38:09.410000Z",
+          "filled_share": 0.7843,
+          "id": "S2B_T34TEQ_20250902T093032_L2A"
+        },
+        {
+          "cloud_cover": 0.0,
+          "datetime": "2025-09-02T09:38:12.974000Z",
+          "filled_share": 0.2157,
+          "id": "S2B_T34TDQ_20250902T093032_L2A"
+        }
+      ],
+      "pre": [
+        {
+          "cloud_cover": 5.3,
+          "datetime": "2025-07-19T09:38:36.247000Z",
+          "filled_share": 0.447,
+          "id": "S2C_T34TDQ_20250719T093055_L2A"
+        },
+        {
+          "cloud_cover": 10.1,
+          "datetime": "2025-07-14T09:48:28.491000Z",
+          "filled_share": 0.0023,
+          "id": "S2A_T34TDQ_20250714T094632_L2A"
+        },
+        {
+          "cloud_cover": 9.7,
+          "datetime": "2025-07-14T09:38:16.552000Z",
+          "filled_share": 0.0289,
+          "id": "S2B_T34TDQ_20250714T093741_L2A"
+        },
+        {
+          "cloud_cover": 8.4,
+          "datetime": "2025-07-12T09:48:32.394000Z",
+          "filled_share": 0.0007,
+          "id": "S2C_T34TDQ_20250712T094652_L2A"
+        },
+        {
+          "cloud_cover": 0.0,
+          "datetime": "2025-07-04T09:38:16.372000Z",
+          "filled_share": 0.001,
+          "id": "S2B_T34TDQ_20250704T093802_L2A"
+        },
+        {
+          "cloud_cover": 0.1,
+          "datetime": "2025-07-04T09:38:13.849000Z",
+          "filled_share": 0.52,
+          "id": "S2B_T34TEQ_20250704T093802_L2A"
+        }
+      ]
+    },
+    "windows": {
+      "post": [
+        "2025-09-01",
+        "2025-09-30"
+      ],
+      "pre": [
+        "2025-06-21",
+        "2025-07-20"
+      ]
+    },
+    "year": 2025
+  },
+  "burned_ha_reserve": 14104.5,
+  "burned_ha_total": 16699.6,
+  "confidence": {
+    "high_ha": 13157.1,
+    "high_ha_reserve": 12987.0,
+    "possible_ha": 6108.0,
+    "possible_ha_reserve": 3592.2,
+    "rule": "high = own S2 dNBR mask and EFFIS perimeter agree (D34)"
+  },
+  "coverage_reserve": 0.999,
+  "dnbr_burned": {
+    "max": 1.408,
+    "mean": 0.527,
+    "min": 0.2
+  },
+  "effis": {
+    "agree_ha": 12987.0,
+    "attribution": "© European Union, EFFIS (Copernicus Emergency Management Service), CC-BY-4.0",
+    "effis_ha_reserve": 15461.5,
+    "effis_only_ha": 2451.8,
+    "fires": [
+      {
+        "AREA_HA": "2",
+        "COMMUNE": "Kovin",
+        "FIREDATE": "2026-08-05 12:40:00",
+        "LASTUPDATE": "2026-08-10 14:32:38.249247",
+        "id": "613796"
+      },
+      {
+        "AREA_HA": "28",
+        "COMMUNE": "Kovin",
+        "FIREDATE": "2026-08-06 13:18:00",
+        "LASTUPDATE": "2026-08-10 14:34:10.509852",
+        "id": "613797"
+      },
+      {
+        "AREA_HA": "126",
+        "COMMUNE": "Vršac",
+        "FIREDATE": "2026-08-13 00:54:00",
+        "LASTUPDATE": "2026-08-14 14:33:06.920541",
+        "id": "627439"
+      },
+      {
+        "AREA_HA": "15656",
+        "COMMUNE": "Kovin",
+        "FIREDATE": "2026-07-21 11:28:00",
+        "LASTUPDATE": "2026-08-06 07:52:25.471554",
+        "id": "601500"
+      }
+    ],
+    "iou": 0.784,
+    "s2_ha_reserve": 14104.5,
+    "s2_only_ha": 1117.6
+  },
+  "fire_date": "2026-07-21",
+  "grid": {
+    "bounds": [
+      492000.0,
+      4955000.0,
+      529000.0,
+      4990000.0
+    ],
+    "crs": "EPSG:32634",
+    "height": 3500,
+    "res": 10.0,
+    "transform": [
+      10.0,
+      0.0,
+      492000.0,
+      0.0,
+      -10.0,
+      4990000.0
+    ],
+    "width": 3700
+  },
+  "keep": "touching_reserve",
+  "min_patch_ha": 1.0,
+  "patches": 186,
+  "run_time": "2026-11-15T00:00:00Z",
+  "scenes": {
+    "post": [
+      {
+        "cloud_cover": 0.2,
+        "datetime": "2026-09-02T09:38:07.261000Z",
+        "filled_share": 0.7843,
+        "id": "S2C_T34TEQ_20260902T093247_L2A"
+      },
+      {
+        "cloud_cover": 2.7,
+        "datetime": "2026-09-02T09:38:10.834000Z",
+        "filled_share": 0.2157,
+        "id": "S2C_T34TDQ_20260902T093247_L2A"
+      }
+    ],
+    "pre": [
+      {
+        "cloud_cover": 19.4,
+        "datetime": "2026-07-19T09:48:26.321000Z",
+        "filled_share": 0.1011,
+        "id": "S2A_T34TDQ_20260719T094515_L2A"
+      },
+      {
+        "cloud_cover": 18.4,
+        "datetime": "2026-07-19T09:48:16.832000Z",
+        "filled_share": 0.0014,
+        "id": "S2A_T34TEQ_20260719T094515_L2A"
+      },
+      {
+        "cloud_cover": 17.9,
+        "datetime": "2026-07-19T09:38:13.285000Z",
+        "filled_share": 0.2455,
+        "id": "S2B_T34TDQ_20260719T093423_L2A"
+      },
+      {
+        "cloud_cover": 19.7,
+        "datetime": "2026-07-17T09:48:10.355000Z",
+        "filled_share": 0.0154,
+        "id": "S2C_T34TDQ_20260717T094745_L2A"
+      },
+      {
+        "cloud_cover": 14.8,
+        "datetime": "2026-07-17T09:48:00.781000Z",
+        "filled_share": 0.0025,
+        "id": "S2C_T34TEQ_20260717T094745_L2A"
+      },
+      {
+        "cloud_cover": 1.1,
+        "datetime": "2026-07-14T09:38:13.894000Z",
+        "filled_share": 0.1114,
+        "id": "S2C_T34TDQ_20260714T093033_L2A"
+      },
+      {
+        "cloud_cover": 1.4,
+        "datetime": "2026-07-14T09:38:10.318000Z",
+        "filled_share": 0.5163,
+        "id": "S2C_T34TEQ_20260714T093033_L2A"
+      },
+      {
+        "cloud_cover": 5.8,
+        "datetime": "2026-07-04T09:38:12.028000Z",
+        "filled_share": 0.0027,
+        "id": "S2C_T34TDQ_20260704T093031_L2A"
+      }
+    ]
+  },
+  "source": "Earth Search sentinel-2-c1-l2a",
+  "status": "provisional: own S2 dNBR (D6); compared with the EFFIS perimeter (effis)",
+  "threshold": 0.2,
+  "values": {
+    "dnbr": "int16 / 1000",
+    "mask": "1 burned, 0 not, 255 no data"
+  },
+  "windows": {
+    "post": [
+      "2026-09-01",
+      "2026-09-30"
+    ],
+    "pre": [
+      "2026-06-21",
+      "2026-07-20"
+    ]
+  }
+}

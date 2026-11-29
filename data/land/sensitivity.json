@@ -1,0 +1,281 @@
+{
+  "areas_ha": {
+    "buffer": {
+      "C1": 3899.4,
+      "C2": 12080.2,
+      "C3": 1060.0,
+      "F1": 526.8,
+      "F2": 1972.7,
+      "F3": 1948.4,
+      "N": 55.0,
+      "P": 493.3
+    },
+    "reserve": {
+      "C1": 160.2,
+      "C2": 59.2,
+      "C3": 0.0,
+      "F1": 10783.9,
+      "F2": 2256.1,
+      "F3": 843.4,
+      "N": 10616.4,
+      "P": 8147.5
+    }
+  },
+  "breaks": [
+    1.17,
+    1.225,
+    1.265,
+    1.325,
+    1.375,
+    1.425,
+    1.53
+  ],
+  "by_stand_type_reserve": {
+    "black_locust": {
+      "embedding": {
+        "critical_share": 0.0,
+        "esai_median": 1.177
+      },
+      "ha": 10597.3,
+      "postfire": {
+        "critical_share": 0.0,
+        "esai_median": 1.23
+      },
+      "worldcover": {
+        "critical_share": 0.0,
+        "esai_median": 1.166
+      }
+    },
+    "broadleaf": {
+      "embedding": {
+        "critical_share": 0.0,
+        "esai_median": 1.177
+      },
+      "ha": 1766.7,
+      "postfire": {
+        "critical_share": 0.0,
+        "esai_median": 1.21
+      },
+      "worldcover": {
+        "critical_share": 0.0,
+        "esai_median": 1.164
+      }
+    },
+    "conifer": {
+      "embedding": {
+        "critical_share": 0.0,
+        "esai_median": 1.177
+      },
+      "ha": 4894.9,
+      "postfire": {
+        "critical_share": 0.0,
+        "esai_median": 1.247
+      },
+      "worldcover": {
+        "critical_share": 0.0,
+        "esai_median": 1.179
+      }
+    },
+    "non_forest_unit": {
+      "embedding": {
+        "critical_share": 0.003,
+        "esai_median": 1.23
+      },
+      "ha": 5376.0,
+      "postfire": {
+        "critical_share": 0.002,
+        "esai_median": 1.247
+      },
+      "worldcover": {
+        "critical_share": 0.004,
+        "esai_median": 1.22
+      }
+    },
+    "riparian": {
+      "embedding": {
+        "critical_share": 0.0,
+        "esai_median": 1.172
+      },
+      "ha": 830.9,
+      "postfire": {
+        "critical_share": 0.0,
+        "esai_median": 1.21
+      },
+      "worldcover": {
+        "critical_share": 0.0,
+        "esai_median": 1.164
+      }
+    },
+    "shrub": {
+      "embedding": {
+        "critical_share": 0.0,
+        "esai_median": 1.216
+      },
+      "ha": 4987.6,
+      "postfire": {
+        "critical_share": 0.0,
+        "esai_median": 1.234
+      },
+      "worldcover": {
+        "critical_share": 0.001,
+        "esai_median": 1.216
+      }
+    }
+  },
+  "classes": {
+    "1": "N",
+    "2": "P",
+    "3": "F1",
+    "4": "F2",
+    "5": "F3",
+    "6": "C1",
+    "7": "C2",
+    "8": "C3"
+  },
+  "climate": {
+    "aridity_score": 1.1,
+    "p_mm": 758.0,
+    "p_pet": 0.822,
+    "pet_mm": 922.0,
+    "rainfall_score": 1.0,
+    "source": "ERA5-Land reserve mean (CDS), FAO-56 ETo",
+    "years": [
+      1991,
+      2020
+    ]
+  },
+  "embedding_vs_worldcover": {
+    "buffer": {
+      "higher": 0.063,
+      "lower": 0.08,
+      "same_class": 0.857
+    },
+    "reserve": {
+      "higher": 0.251,
+      "lower": 0.093,
+      "same_class": 0.656
+    }
+  },
+  "generated": "2026-11-20T00:12Z",
+  "main": "embedding",
+  "median": {
+    "buffer": {
+      "cqi": 1.032,
+      "esai": 1.429,
+      "mqi": 2.0,
+      "sqi": 1.337,
+      "vqi": 1.51
+    },
+    "reserve": {
+      "cqi": 1.032,
+      "esai": 1.216,
+      "mqi": 1.0,
+      "sqi": 1.4,
+      "vqi": 1.302
+    }
+  },
+  "notes": [
+    "Score tables and class breaks from Kosmas et al. (1999) not yet checked against the text (TODO verify, L-1).",
+    "SQI without parent material and soil depth; reserve texture from texture_override (SoilGrids misses the sands).",
+    "CQI is current climate only; the SSP scenarios (SPEC app 4) need tasmin/radiation from NEX-GDDP (L-3)."
+  ],
+  "plant_cover_year": 2025,
+  "sources": {
+    "climate": "ERA5-Land (Copernicus Climate Change Service)",
+    "dem": "Copernicus DEM GLO-30 (© DLR e.V. 2010-2014 and © Airbus Defence and Space GmbH 2014-2018 provided under COPERNICUS by the European Union and ESA)",
+    "fire": "CiROCCO Pilot 3 susceptibility (fire/susceptibility.tif)",
+    "ndvi": "Copernicus Sentinel-2 (Earth Search)",
+    "soil": "SoilGrids 2.0 (ISRIC – World Soil Information), CC-BY 4.0",
+    "vegetation": "CiROCCO Pilot 3 vegetation types (land/vegtype.tif) from the AlphaEarth Foundations Satellite Embedding (produced by Google and Google DeepMind, CC-BY 4.0) trained on the VSUME forestry survey",
+    "worldcover": "ESA WorldCover 10 m 2021 v200 (© ESA WorldCover project / Contains modified Copernicus Sentinel data (2021) processed by ESA WorldCover consortium), CC-BY 4.0"
+  },
+  "variants": {
+    "embedding": {
+      "areas_ha": {
+        "buffer": {
+          "C1": 3899.4,
+          "C2": 12080.2,
+          "C3": 1060.0,
+          "F1": 526.8,
+          "F2": 1972.7,
+          "F3": 1948.4,
+          "N": 55.0,
+          "P": 493.3
+        },
+        "reserve": {
+          "C1": 160.2,
+          "C2": 59.2,
+          "C3": 0.0,
+          "F1": 10783.9,
+          "F2": 2256.1,
+          "F3": 843.4,
+          "N": 10616.4,
+          "P": 8147.5
+        }
+      },
+      "layer": "land/esai",
+      "median_esai": {
+        "buffer": 1.429,
+        "reserve": 1.216
+      }
+    },
+    "postfire": {
+      "areas_ha": {
+        "buffer": {
+          "C1": 3896.7,
+          "C2": 12116.3,
+          "C3": 1060.0,
+          "F1": 510.6,
+          "F2": 1984.2,
+          "F3": 1927.4,
+          "N": 55.0,
+          "P": 485.5
+        },
+        "reserve": {
+          "C1": 156.1,
+          "C2": 57.3,
+          "C3": 0.0,
+          "F1": 12983.1,
+          "F2": 7415.9,
+          "F3": 1062.9,
+          "N": 6396.5,
+          "P": 4795.0
+        }
+      },
+      "layer": "land/esai_postfire",
+      "median_esai": {
+        "buffer": 1.429,
+        "reserve": 1.234
+      }
+    },
+    "worldcover": {
+      "areas_ha": {
+        "buffer": {
+          "C1": 3447.8,
+          "C2": 12191.9,
+          "C3": 1046.5,
+          "F1": 914.7,
+          "F2": 2366.2,
+          "F3": 1993.5,
+          "N": 25.9,
+          "P": 49.3
+        },
+        "reserve": {
+          "C1": 192.0,
+          "C2": 64.7,
+          "C3": 0.0,
+          "F1": 5286.7,
+          "F2": 3106.0,
+          "F3": 987.2,
+          "N": 12680.3,
+          "P": 10549.7
+        }
+      },
+      "layer": "land/esai_worldcover",
+      "median_esai": {
+        "buffer": 1.429,
+        "reserve": 1.216
+      }
+    }
+  }
+}

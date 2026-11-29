@@ -1,0 +1,19 @@
+{
+  "id": "drought",
+  "data": "data/",
+  "basemap": {
+    "style": "https://tiles.openfreemap.org/styles/positron",
+    "note": "OpenFreeMap (OSM data, ODbL; no key, commercial use allowed)."
+  },
+  "view": {
+    "center": [
+      21.07,
+      44.9
+    ],
+    "zoom": 9.6
+  },
+  "timezone": "Europe/Belgrade",
+  "opacity": 0.75,
+  "live_days": 90,
+  "archive_from": "2025-01-01"
+}

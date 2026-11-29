@@ -1,0 +1,70 @@
+{
+  "bin": "relief/dem_30m.bin",
+  "bin_format": "int16 little-endian, decimetres, north row first, -32768 no data",
+  "corners_lonlat": [
+    [
+      20.8983847,
+      45.0634144
+    ],
+    [
+      21.3686059,
+      45.0628648
+    ],
+    [
+      21.3665974,
+      44.7477086
+    ],
+    [
+      20.8989384,
+      44.7482522
+    ]
+  ],
+  "grid": {
+    "bounds": [
+      492000.0,
+      4954990.0,
+      529020.0,
+      4990000.0
+    ],
+    "crs": "EPSG:32634",
+    "height": 1167,
+    "res": 30.0,
+    "width": 1234
+  },
+  "hillshade": {
+    "altitude": 45,
+    "azimuth": 315,
+    "z_factor": 3.0
+  },
+  "max_m": 329.2,
+  "min_m": 64.4,
+  "png": "relief/relief.png",
+  "range_m": [
+    66.2,
+    213.7
+  ],
+  "run_time": "20261123T19",
+  "source": "Copernicus DEM GLO-30 (© DLR e.V. 2010-2014 and © Airbus Defence and Space GmbH 2014-2018 provided under COPERNICUS by the European Union and ESA)",
+  "stops": [
+    [
+      66.2,
+      "#5e9c5a"
+    ],
+    [
+      103.1,
+      "#a7c77a"
+    ],
+    [
+      140.0,
+      "#e6dc9a"
+    ],
+    [
+      176.9,
+      "#c9a26b"
+    ],
+    [
+      213.7,
+      "#8c6239"
+    ]
+  ]
+}

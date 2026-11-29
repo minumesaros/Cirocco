@@ -1,0 +1,131 @@
+{
+  "features": [
+    {
+      "geometry": {
+        "coordinates": [
+          21.215,
+          44.674
+        ],
+        "type": "Point"
+      },
+      "properties": {
+        "kind": "power",
+        "name": "TE Kostolac B (lignite power plant)"
+      },
+      "type": "Feature"
+    },
+    {
+      "geometry": {
+        "coordinates": [
+          21.171,
+          44.716
+        ],
+        "type": "Point"
+      },
+      "properties": {
+        "kind": "power",
+        "name": "TE Kostolac A (lignite power plant)"
+      },
+      "type": "Feature"
+    },
+    {
+      "geometry": {
+        "coordinates": [
+          20.97,
+          44.645
+        ],
+        "type": "Point"
+      },
+      "properties": {
+        "kind": "industry",
+        "name": "HBIS Smederevo (steel works)"
+      },
+      "type": "Feature"
+    },
+    {
+      "geometry": {
+        "coordinates": [
+          20.705,
+          44.835
+        ],
+        "type": "Point"
+      },
+      "properties": {
+        "kind": "industry",
+        "name": "NIS Rafinerija Pančevo (refinery)"
+      },
+      "type": "Feature"
+    },
+    {
+      "geometry": {
+        "coordinates": [
+          20.64,
+          44.87
+        ],
+        "type": "Point"
+      },
+      "properties": {
+        "kind": "settlement",
+        "name": "Pančevo"
+      },
+      "type": "Feature"
+    },
+    {
+      "geometry": {
+        "coordinates": [
+          20.976,
+          44.748
+        ],
+        "type": "Point"
+      },
+      "properties": {
+        "kind": "settlement",
+        "name": "Kovin"
+      },
+      "type": "Feature"
+    },
+    {
+      "geometry": {
+        "coordinates": [
+          21.417,
+          44.898
+        ],
+        "type": "Point"
+      },
+      "properties": {
+        "kind": "settlement",
+        "name": "Bela Crkva"
+      },
+      "type": "Feature"
+    },
+    {
+      "geometry": {
+        "coordinates": [
+          21.299,
+          45.117
+        ],
+        "type": "Point"
+      },
+      "properties": {
+        "kind": "settlement",
+        "name": "Vršac"
+      },
+      "type": "Feature"
+    },
+    {
+      "geometry": {
+        "coordinates": [
+          20.966,
+          45.081
+        ],
+        "type": "Point"
+      },
+      "properties": {
+        "kind": "settlement",
+        "name": "Alibunar"
+      },
+      "type": "Feature"
+    }
+  ],
+  "type": "FeatureCollection"
+}

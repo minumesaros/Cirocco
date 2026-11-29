@@ -1,0 +1,118 @@
+[hidden] { display: none !important; }
+/* CiROCCO visual identity (cirocco-project.eu): Roboto / Roboto Slab, orange → rust → brown, white.
+   Brand colours are for page chrome only; data colours come from apps/<app>.json ramps. */
+@font-face { font-family: "Roboto"; font-weight: 400; font-display: swap; src: url(../fonts/roboto-latin-400.woff2) format("woff2"); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+2074, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: "Roboto"; font-weight: 400; font-display: swap; src: url(../fonts/roboto-latin-ext-400.woff2) format("woff2"); unicode-range: U+0100-02AF, U+0304, U+0308, U+0329, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+@font-face { font-family: "Roboto"; font-weight: 500; font-display: swap; src: url(../fonts/roboto-latin-500.woff2) format("woff2"); unicode-range: U+0000-00FF, U+2000-206F, U+20AC, U+2212; }
+@font-face { font-family: "Roboto"; font-weight: 500; font-display: swap; src: url(../fonts/roboto-latin-ext-500.woff2) format("woff2"); unicode-range: U+0100-02AF, U+1E00-1EFF; }
+@font-face { font-family: "Roboto"; font-weight: 700; font-display: swap; src: url(../fonts/roboto-latin-700.woff2) format("woff2"); unicode-range: U+0000-00FF, U+2000-206F, U+20AC, U+2212; }
+@font-face { font-family: "Roboto"; font-weight: 700; font-display: swap; src: url(../fonts/roboto-latin-ext-700.woff2) format("woff2"); unicode-range: U+0100-02AF, U+1E00-1EFF; }
+@font-face { font-family: "Roboto Slab"; font-weight: 400; font-display: swap; src: url(../fonts/roboto-slab-latin-400.woff2) format("woff2"); unicode-range: U+0000-00FF, U+2000-206F; }
+@font-face { font-family: "Roboto Slab"; font-weight: 400; font-display: swap; src: url(../fonts/roboto-slab-latin-ext-400.woff2) format("woff2"); unicode-range: U+0100-02AF, U+1E00-1EFF; }
+@font-face { font-family: "Roboto Slab"; font-weight: 600; font-display: swap; src: url(../fonts/roboto-slab-latin-600.woff2) format("woff2"); unicode-range: U+0000-00FF, U+2000-206F; }
+@font-face { font-family: "Roboto Slab"; font-weight: 600; font-display: swap; src: url(../fonts/roboto-slab-latin-ext-600.woff2) format("woff2"); unicode-range: U+0100-02AF, U+1E00-1EFF; }
+
+:root {
+  --orange: #ff8e2c; --rust: #7d2e00; --brown: #593029;
+  --ink: #1f1a17; --muted: #6b625c; --bg: #f7f4f1; --card: #ffffff; --line: #e5ddd6;
+  --ok: #2f6f4f; --warn: #a14a00; --alert-bg: #fff1e6;
+  --radius: 8px; --shadow: 0 1px 2px rgba(60, 30, 20, .08), 0 2px 8px rgba(60, 30, 20, .06);
+  --font: "Roboto", system-ui, -apple-system, "Segoe UI", Arial, sans-serif;
+  --font-head: "Roboto Slab", Georgia, "Times New Roman", serif;
+}
+* { box-sizing: border-box; }
+html, body { height: 100%; }
+body { margin: 0; font: 14px/1.45 var(--font); color: var(--ink); background: var(--bg); }
+h1, h2, h3 { font-family: var(--font-head); font-weight: 600; color: var(--brown); margin: 0; }
+a { color: var(--rust); }
+button, select, input { font: inherit; color: inherit; }
+button { cursor: pointer; }
+:focus-visible { outline: 2px solid var(--orange); outline-offset: 2px; }
+
+/* header */
+.topbar { display: flex; align-items: center; gap: 12px; padding: 3px 16px; background: #fff; border-bottom: 3px solid var(--orange); flex-wrap: wrap; }
+.topbar .logo { height: 32px; width: auto; display: block; }
+.topbar .partner { display: inline-flex; align-items: center; gap: 5px; text-decoration: none; color: #1e6b33; }
+.topbar .partner .logo { height: 30px; }
+.topbar .partner .logo.inosens { height: 20px; }
+.topbar .partner-name { font: 700 .8rem/1 var(--font-head); white-space: nowrap; }
+@media (max-width: 700px) { .topbar .partner-name { display: none; } }
+.topbar .titles { display: flex; flex-direction: column; min-width: 0; }
+.topbar h1 { font-size: 1.15rem; line-height: 1.2; }
+.topbar .sub { color: var(--muted); font-size: .8rem; }
+.topbar .spacer { flex: 1; }
+/* sub-pages as folder tabs standing on the orange header line, separated by vertical bars (D40) */
+.tabs { display: flex; flex-wrap: wrap; align-self: flex-end; margin-bottom: -8px; }
+.tabs button { border: 1px solid var(--line); border-bottom: 0; margin-left: -1px; background: var(--bg); padding: 8px 18px 9px;
+  border-radius: 6px 6px 0 0; color: var(--brown); font-weight: 500; }
+.tabs button:first-child { margin-left: 0; }
+.tabs button:hover:not(:disabled):not([aria-selected="true"]) { background: #fff3e8; }
+.tabs button[aria-selected="true"] { background: var(--orange); border-color: var(--orange); color: #fff; font-weight: 700; position: relative; z-index: 1; }
+.tabs button:disabled { opacity: .5; cursor: default; }
+.tabs small { font-weight: 400; }
+.lang { display: flex; border: 1px solid var(--line); border-radius: 999px; overflow: hidden; }
+.lang button { border: 0; background: #fff; padding: 4px 10px; font-size: .8rem; }
+.lang button[aria-pressed="true"] { background: var(--brown); color: #fff; }
+
+/* footer (brown, negative logos, as on the project site) */
+.footer { background: var(--brown); color: #f3e9e3; padding: 16px; display: flex; gap: 20px; align-items: center; flex-wrap: wrap; font-size: .75rem; }
+.footer img { height: 40px; width: auto; }
+.footer p { margin: 0; max-width: 72ch; }
+.footer a { color: #ffd2ad; }
+/* source attributions: only in the map's compact "i" control, small type (D40) */
+.maplibregl-ctrl-attrib-inner { font-size: 10px; line-height: 1.35; }
+
+.card { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); box-shadow: var(--shadow); padding: 12px 14px; }
+.card h2 { font-size: .95rem; margin-bottom: 6px; }
+.muted { color: var(--muted); }
+.badge { display: inline-block; padding: 1px 8px; border-radius: 999px; font-size: .75rem; background: #f1ebe6; color: var(--brown); }
+.badge.warn { background: #fde4cc; color: var(--warn); }
+.badge.demo { background: #3b3b3b; color: #fff; }
+table.kv { border-collapse: collapse; width: 100%; font-size: .85rem; }
+table.kv th, table.kv td { text-align: left; padding: 3px 6px 3px 0; border-bottom: 1px solid var(--line); vertical-align: top; }
+table.kv th { color: var(--muted); font-weight: 400; }
+.swatch { display: inline-block; width: 12px; height: 12px; border-radius: 2px; vertical-align: -1px; margin-right: 4px; border: 1px solid rgba(0,0,0,.15); }
+
+/* map controls (mapui.js): basemap switch, zoom to extent */
+.p3-basemap { display: flex; }
+.p3-basemap button { width: auto !important; padding: 0 10px; font-size: .78rem; font-weight: 500; color: var(--brown); }
+.p3-basemap button[aria-pressed="true"] { background: var(--brown); color: #fff; }
+.p3-ctrl-row { display: flex; gap: 6px; align-items: flex-start; }
+.p3-ctrl-row > .maplibregl-ctrl-group { margin: 0; }
+.p3-extent button { display: flex; align-items: center; justify-content: center; color: var(--brown); }
+
+/* "more details": secondary cards folded behind a link */
+details.more > summary { cursor: pointer; color: var(--rust); text-decoration: underline; font-size: .85rem; list-style: none; padding: 2px 0; }
+details.more > summary::-webkit-details-marker { display: none; }
+details.more > summary::after { content: " ▸"; text-decoration: none; display: inline-block; margin-left: 2px; }
+details.more[open] > summary::after { content: " ▾"; }
+details.more[open] { display: flex; flex-direction: column; gap: 12px; }
+details.inline-more > summary { cursor: pointer; color: var(--rust); font-size: .8rem; margin-top: 4px; }
+.card-head { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; }
+.card-head button.close { border: 0; background: none; font-size: 1.1rem; line-height: 1; color: var(--muted); padding: 0 2px; }
+.readings { display: grid; grid-template-columns: repeat(auto-fill, minmax(92px, 1fr)); gap: 6px; margin: 4px 0 6px; }
+.readings div { background: #f6efe9; border-radius: 6px; padding: 4px 6px; }
+.readings b { display: block; font-size: 1.05rem; color: var(--ink); }
+.readings span { font-size: .72rem; color: var(--muted); }
+.st-line { display: grid; grid-template-columns: auto 1fr; gap: 2px 8px; padding: 4px 0; border-bottom: 1px solid var(--line); font-size: .85rem; }
+.st-line a { font-weight: 500; }
+.speed-bar { height: 10px; border-radius: 3px; margin: 4px 0 2px; }
+.speed-ticks { display: flex; justify-content: space-between; font-size: .7rem; color: var(--muted); }
+
+/* Toggle switches for map layers (D37) */
+label.toggle { display: flex; align-items: center; gap: 8px; padding: 2px 0; cursor: pointer; }
+label.toggle input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+label.toggle .sw { flex: none; position: relative; width: 28px; height: 16px; border-radius: 8px; background: #c9c2bc; transition: background .15s; }
+label.toggle .sw::after { content: ""; position: absolute; top: 2px; left: 2px; width: 12px; height: 12px; border-radius: 50%; background: #fff; box-shadow: 0 1px 2px rgba(0,0,0,.3); transition: transform .15s; }
+label.toggle input:checked + .sw { background: var(--rust); }
+label.toggle input:checked + .sw::after { transform: translateX(12px); }
+label.toggle input:focus-visible + .sw { outline: 2px solid var(--orange, #ff8e2c); outline-offset: 2px; }
+label.opacity { display: flex; align-items: center; gap: 6px; padding: 2px 0 4px 36px; }
+label.opacity input { width: 100px; accent-color: var(--rust); }
+#layer-list hr { border: 0; border-top: 1px solid var(--line); margin: 4px 0; }
+/* "Home" button in every app header (D47): back to the monitoring front page; the logo opens cirocco-project.eu */
+.home-link { display: inline-flex; align-items: center; gap: 6px; padding: 5px 12px; border-radius: 999px; border: 1px solid var(--line);
+  background: #fff; color: var(--brown); text-decoration: none; font-weight: 500; font-size: .85rem; }
+.home-link:hover { border-color: var(--orange); background: #fff6ee; }
+@media (max-width: 600px) { .home-link span { display: none; } .home-link { padding: 6px; } }
+.footer a img { display: block; }

@@ -1,0 +1,639 @@
+{
+  "area_after_ha": {
+    "2026-08-06": 13148.3,
+    "2026-08-10": 11332.7
+  },
+  "attribution": "Day of burning: CiROCCO Pilot 3 from Copernicus Sentinel-2, NASA FIRMS and the EFFIS perimeter (CC-BY-4.0)",
+  "base_date": "2026-07-01",
+  "days": [
+    {
+      "cum_ha": 3.2,
+      "cum_ha_reserve": 3.2,
+      "date": "2026-07-21",
+      "new_ha": 3.2,
+      "new_ha_reserve": 3.2
+    },
+    {
+      "cum_ha": 14.4,
+      "cum_ha_reserve": 14.4,
+      "date": "2026-07-22",
+      "new_ha": 11.1,
+      "new_ha_reserve": 11.1
+    },
+    {
+      "cum_ha": 14.9,
+      "cum_ha_reserve": 14.9,
+      "date": "2026-07-25",
+      "new_ha": 0.5,
+      "new_ha_reserve": 0.5
+    },
+    {
+      "cum_ha": 21.8,
+      "cum_ha_reserve": 21.8,
+      "date": "2026-07-28",
+      "new_ha": 6.9,
+      "new_ha_reserve": 6.9
+    },
+    {
+      "cum_ha": 22.0,
+      "cum_ha_reserve": 22.0,
+      "date": "2026-07-31",
+      "new_ha": 0.2,
+      "new_ha_reserve": 0.2
+    },
+    {
+      "cum_ha": 28.2,
+      "cum_ha_reserve": 28.2,
+      "date": "2026-08-01",
+      "new_ha": 6.1,
+      "new_ha_reserve": 6.1
+    },
+    {
+      "cum_ha": 28.7,
+      "cum_ha_reserve": 28.7,
+      "date": "2026-08-02",
+      "new_ha": 0.5,
+      "new_ha_reserve": 0.5
+    },
+    {
+      "cum_ha": 33.8,
+      "cum_ha_reserve": 33.6,
+      "date": "2026-08-04",
+      "new_ha": 5.1,
+      "new_ha_reserve": 4.9
+    },
+    {
+      "cum_ha": 1617.2,
+      "cum_ha_reserve": 1616.7,
+      "date": "2026-08-05",
+      "new_ha": 1583.4,
+      "new_ha_reserve": 1583.1
+    },
+    {
+      "cum_ha": 2526.2,
+      "cum_ha_reserve": 2504.7,
+      "date": "2026-08-06",
+      "new_ha": 909.0,
+      "new_ha_reserve": 888.0
+    },
+    {
+      "cum_ha": 2845.5,
+      "cum_ha_reserve": 2822.8,
+      "date": "2026-08-07",
+      "new_ha": 319.4,
+      "new_ha_reserve": 318.0
+    },
+    {
+      "cum_ha": 4070.8,
+      "cum_ha_reserve": 4001.5,
+      "date": "2026-08-08",
+      "new_ha": 1225.3,
+      "new_ha_reserve": 1178.8
+    },
+    {
+      "cum_ha": 4280.8,
+      "cum_ha_reserve": 4211.4,
+      "date": "2026-08-09",
+      "new_ha": 209.9,
+      "new_ha_reserve": 209.9
+    },
+    {
+      "cum_ha": 4341.8,
+      "cum_ha_reserve": 4272.4,
+      "date": "2026-08-10",
+      "new_ha": 61.0,
+      "new_ha_reserve": 61.0
+    },
+    {
+      "cum_ha": 4629.8,
+      "cum_ha_reserve": 4560.5,
+      "date": "2026-08-11",
+      "new_ha": 288.1,
+      "new_ha_reserve": 288.0
+    },
+    {
+      "cum_ha": 4710.4,
+      "cum_ha_reserve": 4640.8,
+      "date": "2026-08-12",
+      "new_ha": 80.6,
+      "new_ha_reserve": 80.3
+    },
+    {
+      "cum_ha": 5409.7,
+      "cum_ha_reserve": 5340.1,
+      "date": "2026-08-13",
+      "new_ha": 699.3,
+      "new_ha_reserve": 699.3
+    },
+    {
+      "cum_ha": 5735.5,
+      "cum_ha_reserve": 5665.6,
+      "date": "2026-08-14",
+      "new_ha": 325.8,
+      "new_ha_reserve": 325.5
+    },
+    {
+      "cum_ha": 6787.3,
+      "cum_ha_reserve": 6717.3,
+      "date": "2026-08-15",
+      "new_ha": 1051.7,
+      "new_ha_reserve": 1051.7
+    },
+    {
+      "cum_ha": 7418.2,
+      "cum_ha_reserve": 7348.3,
+      "date": "2026-08-16",
+      "new_ha": 631.0,
+      "new_ha_reserve": 631.0
+    },
+    {
+      "cum_ha": 7993.1,
+      "cum_ha_reserve": 7922.6,
+      "date": "2026-08-17",
+      "new_ha": 574.9,
+      "new_ha_reserve": 574.3
+    },
+    {
+      "cum_ha": 9116.1,
+      "cum_ha_reserve": 9042.9,
+      "date": "2026-08-18",
+      "new_ha": 1122.9,
+      "new_ha_reserve": 1120.3
+    },
+    {
+      "cum_ha": 10350.0,
+      "cum_ha_reserve": 10275.3,
+      "date": "2026-08-19",
+      "new_ha": 1234.0,
+      "new_ha_reserve": 1232.3
+    },
+    {
+      "cum_ha": 13987.6,
+      "cum_ha_reserve": 13811.8,
+      "date": "2026-08-20",
+      "new_ha": 3637.6,
+      "new_ha_reserve": 3536.5
+    },
+    {
+      "cum_ha": 14527.0,
+      "cum_ha_reserve": 14317.3,
+      "date": "2026-08-21",
+      "new_ha": 539.4,
+      "new_ha_reserve": 505.6
+    },
+    {
+      "cum_ha": 14746.8,
+      "cum_ha_reserve": 14537.1,
+      "date": "2026-08-22",
+      "new_ha": 219.8,
+      "new_ha_reserve": 219.8
+    },
+    {
+      "cum_ha": 14752.0,
+      "cum_ha_reserve": 14542.4,
+      "date": "2026-08-23",
+      "new_ha": 5.2,
+      "new_ha_reserve": 5.2
+    },
+    {
+      "cum_ha": 14913.7,
+      "cum_ha_reserve": 14701.1,
+      "date": "2026-08-24",
+      "new_ha": 161.7,
+      "new_ha_reserve": 158.7
+    },
+    {
+      "cum_ha": 15157.2,
+      "cum_ha_reserve": 14944.6,
+      "date": "2026-08-25",
+      "new_ha": 243.5,
+      "new_ha_reserve": 243.5
+    },
+    {
+      "cum_ha": 15160.2,
+      "cum_ha_reserve": 14947.6,
+      "date": "2026-08-26",
+      "new_ha": 3.1,
+      "new_ha_reserve": 3.1
+    },
+    {
+      "cum_ha": 15273.0,
+      "cum_ha_reserve": 15060.4,
+      "date": "2026-08-27",
+      "new_ha": 112.8,
+      "new_ha_reserve": 112.8
+    },
+    {
+      "cum_ha": 15278.3,
+      "cum_ha_reserve": 15065.7,
+      "date": "2026-08-28",
+      "new_ha": 5.2,
+      "new_ha_reserve": 5.2
+    },
+    {
+      "cum_ha": 15282.4,
+      "cum_ha_reserve": 15069.5,
+      "date": "2026-08-29",
+      "new_ha": 4.1,
+      "new_ha_reserve": 3.9
+    },
+    {
+      "cum_ha": 15285.0,
+      "cum_ha_reserve": 15072.2,
+      "date": "2026-08-30",
+      "new_ha": 2.6,
+      "new_ha_reserve": 2.6
+    },
+    {
+      "cum_ha": 15304.1,
+      "cum_ha_reserve": 15091.3,
+      "date": "2026-08-31",
+      "new_ha": 19.1,
+      "new_ha_reserve": 19.1
+    },
+    {
+      "cum_ha": 15311.2,
+      "cum_ha_reserve": 15098.4,
+      "date": "2026-09-01",
+      "new_ha": 7.1,
+      "new_ha_reserve": 7.1
+    },
+    {
+      "cum_ha": 15312.0,
+      "cum_ha_reserve": 15099.1,
+      "date": "2026-09-02",
+      "new_ha": 0.8,
+      "new_ha_reserve": 0.8
+    },
+    {
+      "cum_ha": 15356.4,
+      "cum_ha_reserve": 15143.6,
+      "date": "2026-09-03",
+      "new_ha": 44.4,
+      "new_ha_reserve": 44.4
+    },
+    {
+      "cum_ha": 15362.0,
+      "cum_ha_reserve": 15149.2,
+      "date": "2026-09-04",
+      "new_ha": 5.6,
+      "new_ha_reserve": 5.6
+    },
+    {
+      "cum_ha": 15386.4,
+      "cum_ha_reserve": 15173.6,
+      "date": "2026-09-05",
+      "new_ha": 24.4,
+      "new_ha_reserve": 24.4
+    },
+    {
+      "cum_ha": 15536.4,
+      "cum_ha_reserve": 15323.6,
+      "date": "2026-09-06",
+      "new_ha": 150.0,
+      "new_ha_reserve": 150.0
+    },
+    {
+      "cum_ha": 15545.4,
+      "cum_ha_reserve": 15332.6,
+      "date": "2026-09-07",
+      "new_ha": 9.0,
+      "new_ha_reserve": 9.0
+    },
+    {
+      "cum_ha": 15545.9,
+      "cum_ha_reserve": 15333.1,
+      "date": "2026-09-08",
+      "new_ha": 0.5,
+      "new_ha_reserve": 0.5
+    },
+    {
+      "cum_ha": 15550.4,
+      "cum_ha_reserve": 15337.6,
+      "date": "2026-09-09",
+      "new_ha": 4.5,
+      "new_ha_reserve": 4.5
+    },
+    {
+      "cum_ha": 15560.1,
+      "cum_ha_reserve": 15347.2,
+      "date": "2026-09-10",
+      "new_ha": 9.8,
+      "new_ha_reserve": 9.7
+    },
+    {
+      "cum_ha": 15561.4,
+      "cum_ha_reserve": 15348.5,
+      "date": "2026-09-11",
+      "new_ha": 1.2,
+      "new_ha_reserve": 1.2
+    },
+    {
+      "cum_ha": 15583.1,
+      "cum_ha_reserve": 15370.2,
+      "date": "2026-09-12",
+      "new_ha": 21.8,
+      "new_ha_reserve": 21.8
+    },
+    {
+      "cum_ha": 15585.4,
+      "cum_ha_reserve": 15372.5,
+      "date": "2026-09-13",
+      "new_ha": 2.2,
+      "new_ha_reserve": 2.2
+    },
+    {
+      "cum_ha": 15586.4,
+      "cum_ha_reserve": 15373.5,
+      "date": "2026-09-14",
+      "new_ha": 1.0,
+      "new_ha_reserve": 1.0
+    },
+    {
+      "cum_ha": 15602.9,
+      "cum_ha_reserve": 15390.0,
+      "date": "2026-09-15",
+      "new_ha": 16.5,
+      "new_ha_reserve": 16.5
+    },
+    {
+      "cum_ha": 15605.1,
+      "cum_ha_reserve": 15392.2,
+      "date": "2026-09-16",
+      "new_ha": 2.2,
+      "new_ha_reserve": 2.2
+    },
+    {
+      "cum_ha": 15606.1,
+      "cum_ha_reserve": 15393.2,
+      "date": "2026-09-17",
+      "new_ha": 1.0,
+      "new_ha_reserve": 1.0
+    },
+    {
+      "cum_ha": 15608.6,
+      "cum_ha_reserve": 15395.7,
+      "date": "2026-09-18",
+      "new_ha": 2.5,
+      "new_ha_reserve": 2.5
+    },
+    {
+      "cum_ha": 15609.1,
+      "cum_ha_reserve": 15396.2,
+      "date": "2026-09-19",
+      "new_ha": 0.5,
+      "new_ha_reserve": 0.5
+    },
+    {
+      "cum_ha": 15609.8,
+      "cum_ha_reserve": 15396.9,
+      "date": "2026-09-21",
+      "new_ha": 0.8,
+      "new_ha_reserve": 0.8
+    },
+    {
+      "cum_ha": 15624.3,
+      "cum_ha_reserve": 15411.4,
+      "date": "2026-09-22",
+      "new_ha": 14.5,
+      "new_ha_reserve": 14.5
+    },
+    {
+      "cum_ha": 15625.3,
+      "cum_ha_reserve": 15412.4,
+      "date": "2026-09-23",
+      "new_ha": 1.0,
+      "new_ha_reserve": 1.0
+    },
+    {
+      "cum_ha": 15626.0,
+      "cum_ha_reserve": 15413.1,
+      "date": "2026-09-24",
+      "new_ha": 0.8,
+      "new_ha_reserve": 0.8
+    },
+    {
+      "cum_ha": 15627.3,
+      "cum_ha_reserve": 15414.4,
+      "date": "2026-09-26",
+      "new_ha": 1.2,
+      "new_ha_reserve": 1.2
+    },
+    {
+      "cum_ha": 15628.6,
+      "cum_ha_reserve": 15415.7,
+      "date": "2026-09-28",
+      "new_ha": 1.3,
+      "new_ha_reserve": 1.3
+    },
+    {
+      "cum_ha": 15674.4,
+      "cum_ha_reserve": 15461.5,
+      "date": "2026-09-30",
+      "new_ha": 45.9,
+      "new_ha_reserve": 45.9
+    }
+  ],
+  "effis_ids": [
+    "613796",
+    "613797",
+    "601500"
+  ],
+  "files": {
+    "bin": "fire/burned/20260721/dob.bin",
+    "dob": "fire/burned/20260721/dob.tif",
+    "firms": "fire/burned/20260721/firms.geojson",
+    "geojson": "fire/burned/20260721/progression.geojson"
+  },
+  "fire_date": "2026-07-21",
+  "firms": {
+    "detections_near_perimeter": 3394,
+    "per_day": {
+      "2026-07-21": 1,
+      "2026-08-05": 35,
+      "2026-08-06": 129,
+      "2026-08-07": 162,
+      "2026-08-08": 249,
+      "2026-08-09": 63,
+      "2026-08-10": 38,
+      "2026-08-11": 46,
+      "2026-08-12": 85,
+      "2026-08-13": 143,
+      "2026-08-14": 211,
+      "2026-08-15": 237,
+      "2026-08-16": 189,
+      "2026-08-17": 190,
+      "2026-08-18": 50,
+      "2026-08-19": 97,
+      "2026-08-20": 485,
+      "2026-08-21": 695,
+      "2026-08-22": 104,
+      "2026-08-23": 4,
+      "2026-08-24": 43,
+      "2026-08-25": 31,
+      "2026-09-04": 1,
+      "2026-09-06": 73,
+      "2026-09-07": 21,
+      "2026-09-08": 8,
+      "2026-09-09": 4
+    }
+  },
+  "method": {
+    "cell_m": 50,
+    "drop": 0.2,
+    "fire_end": "2026-09-30",
+    "k": 8,
+    "persist": 0.6,
+    "radius_m": 750,
+    "season": [
+      "2026-06-15",
+      "2026-10-05"
+    ]
+  },
+  "perimeter_ha": 15674.4,
+  "perimeter_ha_reserve": 15461.5,
+  "s2_pre_scenes": 11,
+  "s2_scenes": [
+    {
+      "date": "2026-06-16",
+      "valid_share": 0.979
+    },
+    {
+      "date": "2026-06-19",
+      "valid_share": 0.995
+    },
+    {
+      "date": "2026-06-24",
+      "valid_share": 0.809
+    },
+    {
+      "date": "2026-06-26",
+      "valid_share": 1.0
+    },
+    {
+      "date": "2026-06-29",
+      "valid_share": 1.0
+    },
+    {
+      "date": "2026-07-04",
+      "valid_share": 0.792
+    },
+    {
+      "date": "2026-07-06",
+      "valid_share": 0.337
+    },
+    {
+      "date": "2026-07-09",
+      "valid_share": 0.665
+    },
+    {
+      "date": "2026-07-14",
+      "valid_share": 0.981
+    },
+    {
+      "date": "2026-07-16",
+      "valid_share": 0.074
+    },
+    {
+      "date": "2026-07-19",
+      "valid_share": 0.804
+    },
+    {
+      "date": "2026-07-24",
+      "valid_share": 0.532
+    },
+    {
+      "date": "2026-07-26",
+      "valid_share": 0.998
+    },
+    {
+      "date": "2026-07-29",
+      "valid_share": 1.0
+    },
+    {
+      "date": "2026-08-03",
+      "valid_share": 0.997
+    },
+    {
+      "date": "2026-08-05",
+      "valid_share": 1.0
+    },
+    {
+      "date": "2026-08-08",
+      "valid_share": 1.0
+    },
+    {
+      "date": "2026-08-13",
+      "valid_share": 0.921
+    },
+    {
+      "date": "2026-08-15",
+      "valid_share": 0.998
+    },
+    {
+      "date": "2026-08-18",
+      "valid_share": 0.769
+    },
+    {
+      "date": "2026-08-23",
+      "valid_share": 0.154
+    },
+    {
+      "date": "2026-08-25",
+      "valid_share": 0.996
+    },
+    {
+      "date": "2026-08-28",
+      "valid_share": 0.972
+    },
+    {
+      "date": "2026-09-02",
+      "valid_share": 1.0
+    },
+    {
+      "date": "2026-09-04",
+      "valid_share": 0.623
+    },
+    {
+      "date": "2026-09-07",
+      "valid_share": 1.0
+    },
+    {
+      "date": "2026-09-12",
+      "valid_share": 0.61
+    },
+    {
+      "date": "2026-09-17",
+      "valid_share": 1.0
+    },
+    {
+      "date": "2026-09-24",
+      "valid_share": 0.025
+    },
+    {
+      "date": "2026-09-27",
+      "valid_share": 0.999
+    },
+    {
+      "date": "2026-10-02",
+      "valid_share": 0.995
+    },
+    {
+      "date": "2026-10-04",
+      "valid_share": 0.998
+    }
+  ],
+  "sources_ha": {
+    "firms_only": 210.1,
+    "s2_firms": 14180.8,
+    "s2_only": 1283.5
+  },
+  "status": "derived timing (D35); final area = EFFIS perimeter",
+  "values": "dob: days since base_date + 1; 0 = outside the perimeter",
+  "window": [
+    1113,
+    998,
+    1996,
+    2165
+  ]
+}

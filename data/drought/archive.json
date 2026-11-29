@@ -1,0 +1,112 @@
+{
+  "baseline": [
+    2018,
+    2025
+  ],
+  "bounds": [
+    492000.0,
+    4955000.0,
+    529000.0,
+    4990000.0
+  ],
+  "crs": "EPSG:32634",
+  "method": "monthly S2 NDVI composite vs the other baseline years (leave-one-out), z; 2026 burned area excluded from the statistics",
+  "months": [
+    {
+      "below_alert_share": 0.012,
+      "month": "2025-03",
+      "valid_share": 0.936,
+      "z_median": 1.32
+    },
+    {
+      "below_alert_share": 0.007,
+      "month": "2025-04",
+      "valid_share": 0.928,
+      "z_median": 0.88
+    },
+    {
+      "below_alert_share": 0.015,
+      "month": "2025-05",
+      "valid_share": 0.938,
+      "z_median": 0.83
+    },
+    {
+      "below_alert_share": 0.41,
+      "month": "2025-06",
+      "valid_share": 0.942,
+      "z_median": -0.76
+    },
+    {
+      "below_alert_share": 0.555,
+      "month": "2025-07",
+      "valid_share": 0.944,
+      "z_median": -1.13
+    },
+    {
+      "below_alert_share": 0.139,
+      "month": "2025-08",
+      "valid_share": 0.944,
+      "z_median": -0.18
+    },
+    {
+      "below_alert_share": 0.124,
+      "month": "2025-09",
+      "valid_share": 0.944,
+      "z_median": 0.19
+    },
+    {
+      "below_alert_share": 0.044,
+      "month": "2025-10",
+      "valid_share": 0.94,
+      "z_median": 0.2
+    },
+    {
+      "below_alert_share": 0.011,
+      "month": "2026-03",
+      "valid_share": 0.899,
+      "z_median": 0.86
+    },
+    {
+      "below_alert_share": 0.011,
+      "month": "2026-04",
+      "valid_share": 0.9,
+      "z_median": 0.73
+    },
+    {
+      "below_alert_share": 0.072,
+      "month": "2026-05",
+      "valid_share": 0.904,
+      "z_median": 0.43
+    },
+    {
+      "below_alert_share": 0.206,
+      "month": "2026-06",
+      "valid_share": 0.911,
+      "z_median": -0.37
+    },
+    {
+      "below_alert_share": 0.061,
+      "month": "2026-07",
+      "valid_share": 0.912,
+      "z_median": 0.1
+    },
+    {
+      "below_alert_share": 0.777,
+      "month": "2026-08",
+      "valid_share": 0.912,
+      "z_median": -1.97
+    },
+    {
+      "below_alert_share": 0.323,
+      "month": "2026-09",
+      "valid_share": 0.911,
+      "z_median": -0.49
+    },
+    {
+      "below_alert_share": 0.141,
+      "month": "2026-10",
+      "valid_share": 0.907,
+      "z_median": 0.38
+    }
+  ]
+}

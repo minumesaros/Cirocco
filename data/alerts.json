@@ -1,0 +1,20 @@
+{
+  "alerts": [],
+  "area": "reserve + buffer, >= 25 ha at or above the level's class on the day's FWI",
+  "basis": "risk_class",
+  "level_names": {
+    "alert": "extreme",
+    "warning": "very_high"
+  },
+  "levels": {
+    "alert": 5,
+    "warning": 4
+  },
+  "max_level": null,
+  "min_hours": 1,
+  "period": "day (11 UTC update, D32)",
+  "run_time": "2026-11-28T18:00Z",
+  "spinup_complete": true,
+  "threshold_class": 4,
+  "threshold_name": "very_high"
+}

@@ -1,0 +1,51 @@
+{
+  "bin": {
+    "dtype": "uint8",
+    "key": "fire/susceptibility.bin",
+    "order": "row (north to south) -> column",
+    "shape": [
+      3500,
+      3700
+    ]
+  },
+  "burned_override": {
+    "burned_rated_ha": 12756.8,
+    "burned_unrated_ha": 3942.8,
+    "changed_ha": 7954.7,
+    "high_severity_ha": 8321.5,
+    "low_severity_ha": 4435.3,
+    "mask": "fire/burned/20260721/mask.tif",
+    "review_by": "2028-07-21"
+  },
+  "classes": [
+    "very_low",
+    "low",
+    "moderate",
+    "high",
+    "very_high"
+  ],
+  "config_status": "interim_staticv4",
+  "grid": {
+    "bounds": [
+      492000.0,
+      4955000.0,
+      529000.0,
+      4990000.0
+    ],
+    "crs": "EPSG:32634",
+    "height": 3500,
+    "res": 10.0,
+    "transform": [
+      10.0,
+      0.0,
+      492000.0,
+      0.0,
+      -10.0,
+      4990000.0
+    ],
+    "width": 3700
+  },
+  "run_time": "2026-11-23T10:00:00Z",
+  "synthetic": false,
+  "values": "0 = unrated, 1..5 = classes, 255 = no data"
+}

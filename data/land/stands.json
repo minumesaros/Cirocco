@@ -1,0 +1,35 @@
+{
+  "area_ha_by_flam_class": {
+    "Extreme": 4922.6,
+    "High": 12084.1,
+    "Low": 5902.3,
+    "Moderate": 486.0,
+    "Very High": 57.3
+  },
+  "area_ha_by_status_2026": {
+    "burned": 12863.1,
+    "partly": 1952.8,
+    "unburned": 14211.5
+  },
+  "area_ha_by_type": {
+    "black_locust": 10791.7,
+    "broadleaf": 1818.6,
+    "conifer": 4923.2,
+    "non_forest_unit": 5575.3,
+    "riparian": 844.1,
+    "shrub": 5074.6
+  },
+  "baseline": "VSUME forestry survey, before the 2026 fire",
+  "burned_rule": "high confidence = own S2 dNBR mask and EFFIS perimeter agree (D34)",
+  "generated": "2026-11-19T23:49Z",
+  "high_conf_burned_ha_by_type": {
+    "black_locust": 4119.1,
+    "broadleaf": 365.9,
+    "conifer": 3028.0,
+    "non_forest_unit": 2543.3,
+    "riparian": 232.7,
+    "shrub": 1895.2
+  },
+  "source": "VSUME forestry survey (private)",
+  "stands": 9561
+}

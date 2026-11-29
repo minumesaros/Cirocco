@@ -1,0 +1,158 @@
+{
+  "note": "Measured hourly means (interval ending at `time`); AQMesh low-cost sensors, NOA calibration or its reconstruction (D24): indicative values. Wind direction north-aligned with the estimated vane offset (D43).",
+  "rose": {
+    "periods": [
+      "30d",
+      "90d",
+      "season",
+      "all"
+    ],
+    "sectors": 16,
+    "speed_bins": [
+      0.5,
+      1.5,
+      3,
+      5,
+      8
+    ]
+  },
+  "rules": {
+    "o3": [
+      {
+        "above": 180,
+        "level": 1,
+        "name": "information",
+        "window": 1
+      },
+      {
+        "above": 240,
+        "level": 2,
+        "name": "alert",
+        "window": 1
+      }
+    ],
+    "pm10": [
+      {
+        "above": 45,
+        "level": 1,
+        "name": "elevated",
+        "window": 24
+      },
+      {
+        "above": 50,
+        "level": 2,
+        "name": "exceedance",
+        "window": 24
+      }
+    ],
+    "pm25": [
+      {
+        "above": 25,
+        "level": 1,
+        "name": "elevated",
+        "window": 24
+      }
+    ]
+  },
+  "sources": "air/sources.geojson",
+  "stations": [
+    {
+      "first": "2025-03-17T14:00Z",
+      "height_agl": 15,
+      "id": "AQMS1",
+      "label": "AQMesh 4450, Čardak (15 m)",
+      "lat": 44.8566,
+      "latest": {
+        "co": null,
+        "level": 0,
+        "level_by_var": {
+          "o3": null,
+          "pm10": null,
+          "pm25": 0
+        },
+        "level_valid": 0,
+        "level_valid_time": "2026-11-29T21:00Z",
+        "no2": null,
+        "o3": null,
+        "pm10": null,
+        "pm10_24h": null,
+        "pm25": 3.8,
+        "pm25_24h": 5.6,
+        "time": "2026-11-29T21:00Z",
+        "wd": 125.2,
+        "ws": 6.1
+      },
+      "lon": 21.093031,
+      "name": "Čardak (AQMesh)",
+      "note": null,
+      "pm10_dropped_below_pm25": 36,
+      "roses": {
+        "30d": "air/roses/AQMS1_30d.json",
+        "90d": "air/roses/AQMS1_90d.json",
+        "all": "air/roses/AQMS1_all.json",
+        "season": "air/roses/AQMS1_season.json"
+      },
+      "series": "ts/air/AQMS1.json",
+      "vane_offset_deg": 46.0,
+      "vars": [
+        "pm25",
+        "pm10",
+        "no2",
+        "o3",
+        "co"
+      ],
+      "wind_from": "GW1"
+    },
+    {
+      "first": "2025-03-14T11:00Z",
+      "height_agl": null,
+      "id": "AQMS2",
+      "label": "AQMesh 4451, Marina",
+      "lat": 44.81,
+      "latest": {
+        "co": 0.1,
+        "level": 0,
+        "level_by_var": {
+          "o3": 0,
+          "pm10": null,
+          "pm25": null
+        },
+        "level_valid": null,
+        "level_valid_time": null,
+        "no2": null,
+        "o3": 72.0,
+        "pm10": null,
+        "pm10_24h": null,
+        "pm25": null,
+        "pm25_24h": null,
+        "time": "2026-08-18T03:00Z"
+      },
+      "lon": 21.28,
+      "name": "Marina (AQMesh)",
+      "note": "no data since 18 Aug 2026",
+      "pm10_dropped_below_pm25": 1594,
+      "roses": {},
+      "series": "ts/air/AQMS2.json",
+      "vane_offset_deg": null,
+      "vars": [
+        "pm25",
+        "pm10",
+        "no2",
+        "o3",
+        "co"
+      ],
+      "wind_from": null
+    }
+  ],
+  "status": "interim",
+  "units": {
+    "co": "mg m-3",
+    "no2": "ug m-3",
+    "o3": "ug m-3",
+    "pm10": "ug m-3",
+    "pm25": "ug m-3",
+    "wd": "deg (from)",
+    "ws": "m s-1"
+  },
+  "updated": "2026-11-29T22:00Z"
+}

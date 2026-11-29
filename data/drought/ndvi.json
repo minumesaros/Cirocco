@@ -1,0 +1,32 @@
+{
+  "bounds": [
+    492000.0,
+    4955000.0,
+    529000.0,
+    4990000.0
+  ],
+  "climatology_month": 11,
+  "climatology_years": [
+    2018,
+    2025
+  ],
+  "crs": "EPSG:32634",
+  "growing_season": false,
+  "long_baseline": null,
+  "max_years_per_pixel": 0,
+  "method": "S2 L2A NDVI, median of the clearest scenes per tile (SCL 4/5), z vs per-pixel monthly mean/sd of the baseline years (sd floor 0.02); indicative",
+  "reserve": {
+    "alert_share": 0.0,
+    "ndvi_valid_share": 0.0,
+    "z_below_alert_share": 0.0,
+    "z_median": null
+  },
+  "run_time": "20261129T03",
+  "scenes": [],
+  "window": [
+    "2026-10-30",
+    "2026-11-29"
+  ],
+  "zonal_class": 0,
+  "zonal_date": "2026-11-27"
+}

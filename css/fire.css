@@ -1,0 +1,80 @@
+body.app { display: flex; flex-direction: column; min-height: 100%; }
+.banner { padding: 8px 16px; background: var(--alert-bg); border-bottom: 1px solid #f5c9a6; color: var(--warn); font-weight: 500; }
+.banner.alert { background: #fbe3e1; border-color: #e7a39d; color: #a3231a; }
+/* Fire alert (D37): pronounced, above the map; only shown when there is a warning or alert */
+.banner.fire-alert { display: flex; gap: 14px; align-items: center; padding: 12px 18px; font-size: 1.05rem; font-weight: 500; border: 0; color: #fff; }
+.banner.fire-alert.warning { background: #d9480f; }
+.banner.fire-alert.alert { background: #a50f15; animation: p3-pulse 2s ease-in-out 3; }
+.banner.fire-alert strong { text-transform: uppercase; letter-spacing: .04em; margin-right: 6px; }
+.banner.fire-alert small { display: block; font-size: .78rem; font-weight: 400; opacity: .9; margin-top: 2px; }
+.banner.fire-alert .alert-icon { font-size: 1.9rem; line-height: 1; }
+@keyframes p3-pulse { 50% { filter: brightness(1.25); } }
+@media (prefers-reduced-motion: reduce) { .banner.fire-alert.alert { animation: none; } }
+.banner.info { background: #f1ebe6; border-color: var(--line); color: var(--brown); font-weight: 400; }
+.layout { flex: 1 0 auto; display: grid; grid-template-columns: minmax(0, 1fr) 360px; grid-template-rows: minmax(420px, 1fr) auto; gap: 0; min-height: 0; }
+#map { grid-column: 1; grid-row: 1; position: relative; min-height: 420px; }
+.panel { grid-column: 2; grid-row: 1 / span 2; overflow: auto; padding: 12px; display: flex; flex-direction: column; gap: 12px; background: var(--bg); border-left: 1px solid var(--line); max-height: calc(100vh - 70px); }
+.layout.land #map { grid-row: 1 / span 2; }
+.timebar { grid-column: 1; grid-row: 2; background: #fff; border-top: 1px solid var(--line); padding: 8px 12px; }
+.timebar .controls { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.timebar .controls button { border: 1px solid var(--line); background: #fff; border-radius: 6px; padding: 2px 10px; }
+.timebar .controls button.icon { display: inline-flex; align-items: center; justify-content: center; padding: 2px 8px; color: var(--brown); min-height: 26px; }
+.timebar .controls button[aria-pressed="true"] { background: var(--brown); color: #fff; }
+/* clickable legend (D38): pick classes to show; selected swatches outlined */
+.legend-row.pick { cursor: pointer; border-radius: 4px; padding: 1px 2px; }
+.legend-row.pick:hover { background: #f3ede8; }
+.legend-row.pick.sel .swatch { outline: 2px solid #1f1a17; outline-offset: 1px; }
+.legend-row.pick.sel { font-weight: 500; }
+details.legend-dem { margin-top: 6px; }
+details.legend-dem summary { cursor: pointer; font-weight: 500; font-size: .8rem; color: var(--brown); }
+.dem-bar { height: 10px; border-radius: 3px; margin: 4px 0 2px; }
+.dem-ticks { display: flex; justify-content: space-between; font-size: .72rem; color: var(--muted, #6b5f57); }
+.timebar input[type=range] { flex: 1; min-width: 160px; accent-color: var(--rust); }
+/* slider with date ticks (timebar.js): the tick strip is inset by half the thumb width so ticks sit under the thumb */
+.slider-wrap { flex: 1 1 260px; min-width: 200px; display: flex; flex-direction: column; }
+.slider-wrap input[type=range] { width: 100%; margin: 0; }
+.ticks { position: relative; height: 26px; margin: 0 8px; border-top: 1px solid var(--line); }
+.ticks .tk { position: absolute; top: 0; width: 0; height: 5px; border-left: 1px solid #b9aca3; }
+.ticks .tk.major, .ticks .tk.lab { height: 8px; border-left-color: var(--brown); }
+.ticks .tk b { position: absolute; top: 8px; left: 0; transform: translateX(-50%); white-space: nowrap; font-size: .74rem; font-weight: 500; color: var(--brown); }
+.ticks .tk.major b { font-weight: 700; }
+.ticks .mk { position: absolute; top: -3px; width: 0; height: 12px; border-left: 2px solid var(--brown); }
+.ticks .mk.fc { border-left: 2px dashed #ff8e2c; }
+.timebar .controls .day-nav { display: inline-flex; gap: 4px; }
+/* selected time on its own line above the controls, so the slider gets the full width */
+.timebar .label { order: -1; flex-basis: 100%; font-weight: 600; font-size: 1rem; color: var(--brown); }
+#chart { width: 100%; }
+
+.overlay { position: absolute; z-index: 2; background: rgba(255,255,255,.95); border: 1px solid var(--line); border-radius: var(--radius); box-shadow: var(--shadow); padding: 8px 10px; font-size: .8rem; }
+.overlay.layers { top: 10px; left: 10px; max-width: 250px; max-height: calc(100% - 40px); overflow: auto; }
+.overlay label { display: flex; gap: 6px; align-items: center; padding: 1px 0; }
+.overlay h3 { font-size: .8rem; margin: 0 0 4px; }
+.legend-row { display: flex; align-items: center; gap: 4px; }
+
+details.overlay summary { cursor: pointer; font-weight: 500; color: var(--brown); }
+
+.class-pill { display: inline-block; min-width: 2.2em; text-align: center; padding: 1px 8px; border-radius: 4px; font-weight: 500; border: 1px solid rgba(0,0,0,.12); }
+.select-row { display: grid; grid-template-columns: 7em 1fr; gap: 6px; align-items: center; margin: 4px 0; }
+.select-row select { width: 100%; padding: 3px; border: 1px solid var(--line); border-radius: 6px; background: #fff; }
+.dl a, .dl button { display: block; text-align: left; background: none; border: 0; padding: 3px 0; color: var(--rust); text-decoration: underline; }
+.stale { color: var(--warn); }
+.station-dot { width: 10px; height: 10px; border-radius: 50%; display: inline-block; }
+
+@media (max-width: 900px) {
+  .layout { flex: none; grid-template-columns: minmax(0, 1fr); grid-template-rows: 60vh auto auto; }
+  #map, .layout.land #map { grid-row: 1; }
+  .timebar { grid-row: 2; }
+  .panel { grid-column: 1; grid-row: 3; max-height: none; border-left: 0; border-top: 1px solid var(--line); }
+  .overlay.layers { max-width: 180px; }
+}
+/* drought outlook: one coloured day per box */
+.outlook-strip { display: flex; gap: 2px; margin: 2px 0 6px; }
+.outlook-strip span { flex: 1; text-align: center; font-size: .7rem; padding: 6px 0; border-radius: 3px; border: 1px solid rgba(0,0,0,.08); }
+.timebar .controls + .controls { margin-top: 4px; }
+/* segmented buttons (land: year) and collapsed secondary content inside cards */
+.seg { display: inline-flex; border: 1px solid var(--line); border-radius: 6px; overflow: hidden; }
+.seg button { border: 0; background: #fff; padding: 4px 10px; font-size: .8rem; color: var(--brown); cursor: pointer; }
+.seg button + button { border-left: 1px solid var(--line); }
+.seg button[aria-pressed="true"] { background: var(--brown); color: #fff; }
+details.more-in { margin-top: 6px; }
+details.more-in summary { cursor: pointer; font-size: .8rem; color: var(--rust); }

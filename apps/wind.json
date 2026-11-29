@@ -1,0 +1,12 @@
+{
+  "id": "wind",
+  "data": "data/",
+  "basemap": {
+    "style": "https://tiles.openfreemap.org/styles/positron",
+    "note": "OpenFreeMap (OSM data, ODbL; no key, commercial use allowed)."
+  },
+  "view": { "center": [21.1, 44.87], "zoom": 8.6 },
+  "timezone": "Europe/Belgrade",
+  "speed_alpha": 0.65,
+  "particles": { "colour": "rgba(255,255,255,.9)", "width": 1.3, "density": 700 }
+}
